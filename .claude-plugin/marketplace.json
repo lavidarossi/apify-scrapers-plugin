@@ -1,0 +1,13 @@
+{
+  "name": "lavidarossi-apify",
+  "owner": { "name": "lavidarossi.bv" },
+  "metadata": { "description": "Claude Code plugin for the lavidarossi.bv scrapers on Apify." },
+  "plugins": [
+    {
+      "name": "apify-scrapers",
+      "source": "./plugins/apify-scrapers",
+      "description": "Ads, e-commerce, keyword, app store and transcript scrapers on Apify as MCP tools, plus a skill that picks the right one.",
+      "version": "1.0.0"
+    }
+  ]
+}

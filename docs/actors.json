@@ -1,0 +1,92 @@
+[
+  {
+    "name": "google-ads-transparency-scraper",
+    "title": "Google Ads Transparency Scraper: Ads Library by Domain",
+    "url": "https://apify.com/lavidarossi.bv/google-ads-transparency-scraper",
+    "mainQuery": "google ads transparency",
+    "mcpTool": "lavidarossi-dot-bv--google-ads-transparency-scraper",
+    "description": "Google Ads Transparency Center scraper: get the ads an advertiser runs on Google Search, YouTube, Display and Shopping. Search by domain or advertiser ID, filter by country and format. One row per ad with first and last shown date and a preview link.",
+    "price": "$1.50 per 1,000 ad result rows"
+  },
+  {
+    "name": "tiktok-shop-scraper",
+    "title": "TikTok Shop Scraper: Products, Prices & Units Sold",
+    "url": "https://apify.com/lavidarossi.bv/tiktok-shop-scraper",
+    "mainQuery": "tiktok shop",
+    "mcpTool": "lavidarossi-dot-bv--tiktok-shop-scraper",
+    "description": "TikTok Shop scraper for products, prices and units sold in the US, UK, Thailand, Vietnam, Malaysia, the Philippines and Singapore. Paste product, store or category links or keywords. On a schedule, every row also gets the units sold since the last run and in the last 24 hours.",
+    "price": "$2.50 per 1,000 product rows; extras: sales delta $6.00 per 1,000"
+  },
+  {
+    "name": "taobao-tmall-product-scraper",
+    "title": "Taobao Scraper: Taobao & Tmall Products in USD",
+    "url": "https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper",
+    "mainQuery": "taobao",
+    "mcpTool": "lavidarossi-dot-bv--taobao-tmall-product-scraper",
+    "description": "Taobao scraper for Taobao and Tmall products by keyword, category, shop or product link: title, price in CNY and USD, promo label, images, category, shop and ships-from city. Public data, no Taobao account needed.",
+    "price": "$2.50 per 1,000 product rows; extras: product detail $1.50 per 1,000"
+  },
+  {
+    "name": "keyword-suggestions-scraper",
+    "title": "Keyword Suggestions Scraper: Google Autocomplete, YouTube, Bing",
+    "url": "https://apify.com/lavidarossi.bv/keyword-suggestions-scraper",
+    "mainQuery": "keyword suggestions",
+    "mcpTool": "lavidarossi-dot-bv--keyword-suggestions-scraper",
+    "description": "Get autocomplete keyword suggestions from Google, YouTube, Bing, Amazon and DuckDuckGo for any seed keyword, by country and language, with A-Z and question expansion. One row per suggestion.",
+    "price": "$0.80 per 1,000 suggestion rows"
+  },
+  {
+    "name": "website-tech-stack-detector",
+    "title": "Website Tech Stack Detector (CMS, Shop, Analytics, Hosting)",
+    "url": "https://apify.com/lavidarossi.bv/website-tech-stack-detector",
+    "mainQuery": "tech stack detector",
+    "mcpTool": "lavidarossi-dot-bv--website-tech-stack-detector",
+    "description": "Find out which CMS, shop platform, framework, analytics, ad pixels, CDN and hosting a website uses. Give a list of domains, get one row per site with every technology found and the evidence.",
+    "price": "$1.50 per 1,000 website rows"
+  },
+  {
+    "name": "short-video-transcript",
+    "title": "TikTok Transcript & Video to Text (Whisper, timestamps)",
+    "url": "https://apify.com/lavidarossi.bv/short-video-transcript",
+    "mainQuery": "tiktok transcript",
+    "mcpTool": "lavidarossi-dot-bv--short-video-transcript",
+    "description": "TikTok transcript and video to text: transcribe public TikTok videos and direct video or audio links (mp4, mp3, m4a, webm) with Whisper. One row per video: full transcript, timestamped segments, language, duration and the opening hook.",
+    "price": "$10.00 per 1,000 transcript rows; extras: extra minute $10.00 per 1,000"
+  },
+  {
+    "name": "tiktok-top-ads-scraper",
+    "title": "TikTok Top Ads Scraper: Creative Center Ads by Country",
+    "url": "https://apify.com/lavidarossi.bv/tiktok-top-ads-scraper",
+    "mainQuery": "tiktok ads",
+    "mcpTool": "lavidarossi-dot-bv--tiktok-top-ads-scraper",
+    "description": "TikTok top ads scraper for the TikTok Creative Center: get top ads by country, industry and campaign objective with ad text, video, CTR score, likes, budget band and landing page. Flags ads that are new since your last run.",
+    "price": "$1.00 per 1,000 ad result rows"
+  },
+  {
+    "name": "youtube-transcript-scraper",
+    "title": "YouTube Transcript Scraper: Bulk Captions with Timestamps",
+    "url": "https://apify.com/lavidarossi.bv/youtube-transcript-scraper",
+    "mainQuery": "youtube transcript",
+    "mcpTool": "lavidarossi-dot-bv--youtube-transcript-scraper",
+    "description": "YouTube transcript scraper: get the transcript (captions, subtitles) of any video with timestamps, chapters and the language you pick. Paste video links, channels or playlists; bulk runs in one go. Optional AI summary with your own API key.",
+    "price": "$1.80 per 1,000 transcript rows"
+  },
+  {
+    "name": "1688-image-search-margin",
+    "title": "1688 Image Search: Factory Suppliers + Margin",
+    "url": "https://apify.com/lavidarossi.bv/1688-image-search-margin",
+    "mainQuery": "1688",
+    "mcpTool": "lavidarossi-dot-bv--1688-image-search-margin",
+    "description": "1688 image search for product sourcing: give a product image from 1688, Taobao or Tmall and get matching 1688 suppliers with price in CNY and USD, sales, repurchase rate and supplier years, plus landed cost and gross margin against your sell price.",
+    "price": "$3.50 per 1,000 supplier match rows; extras: margin calculation $1.00 per 1,000"
+  },
+  {
+    "name": "google-play-scraper",
+    "title": "Google Play Scraper: Apps, Reviews, Keyword Rank",
+    "url": "https://apify.com/lavidarossi.bv/google-play-scraper",
+    "mainQuery": "google play",
+    "mcpTool": "lavidarossi-dot-bv--google-play-scraper",
+    "description": "Scrape Google Play without an API key: app details, ratings, star histogram, install band, reviews without reviewer names, search results and your app's rank for a keyword, by country and language.",
+    "price": "$0.10 per 1,000 rows; extras: app details $1.90, search result $0.40, keyword rank $2.90 per 1,000"
+  }
+]
