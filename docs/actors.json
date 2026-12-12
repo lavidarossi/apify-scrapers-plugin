@@ -1,21 +1,23 @@
 [
   {
     "name": "google-ads-transparency-scraper",
-    "title": "Google Ads Transparency Scraper: Ads Library by Domain",
+    "title": "Google Ads Library Scraper: Competitor Ads by Domain",
     "url": "https://apify.com/lavidarossi.bv/google-ads-transparency-scraper",
     "mainQuery": "google ads transparency",
     "mcpTool": "lavidarossi-dot-bv--google-ads-transparency-scraper",
-    "description": "Google Ads Transparency Center scraper: get the ads an advertiser runs on Google Search, YouTube, Display and Shopping. Search by domain or advertiser ID, filter by country and format. One row per ad with first and last shown date and a preview link.",
-    "price": "$1.50 per 1,000 ad result rows"
+    "description": "Google Ads library scraper for competitor ads: scrape the Google Ads Transparency Center by domain or advertiser ID, with ad format, first and last shown date, days running, preview link and country.",
+    "price": "$1.50 per 1,000 ad result rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-google-ads-transparency-scraper.html"
   },
   {
     "name": "tiktok-shop-scraper",
-    "title": "TikTok Shop Scraper: Products, Prices & Units Sold",
+    "title": "TikTok Shop Scraper: Products, Units Sold & Sales Tracker",
     "url": "https://apify.com/lavidarossi.bv/tiktok-shop-scraper",
     "mainQuery": "tiktok shop",
     "mcpTool": "lavidarossi-dot-bv--tiktok-shop-scraper",
-    "description": "TikTok Shop scraper for products, prices and units sold in the US, UK, Thailand, Vietnam, Malaysia, the Philippines and Singapore. Paste product, store or category links or keywords. On a schedule, every row also gets the units sold since the last run and in the last 24 hours.",
-    "price": "$2.50 per 1,000 product rows; extras: sales delta $6.00 per 1,000"
+    "description": "TikTok Shop product research: scrape products in the US, UK and Southeast Asia with price, units sold, rating and shop. Schedule it to track units sold per day and spot winning products early.",
+    "price": "$2.50 per 1,000 product rows; extras: sales delta $6.00 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-tiktok-shop-scraper.html"
   },
   {
     "name": "taobao-tmall-product-scraper",
@@ -23,70 +25,188 @@
     "url": "https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper",
     "mainQuery": "taobao",
     "mcpTool": "lavidarossi-dot-bv--taobao-tmall-product-scraper",
-    "description": "Taobao scraper for Taobao and Tmall products by keyword, category, shop or product link: title, price in CNY and USD, promo label, images, category, shop and ships-from city. Public data, no Taobao account needed.",
-    "price": "$2.50 per 1,000 product rows; extras: product detail $1.50 per 1,000"
+    "description": "Taobao scraper for China product sourcing: export Taobao and Tmall products by keyword, category or shop with CNY and USD prices, images, shop and category. No login.",
+    "price": "$2.50 per 1,000 product rows; extras: product detail $1.50 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-taobao-tmall-product-scraper.html"
   },
   {
     "name": "keyword-suggestions-scraper",
-    "title": "Keyword Suggestions Scraper: Google Autocomplete, YouTube, Bing",
+    "title": "Keyword Research: Google, YouTube & Amazon Autocomplete",
     "url": "https://apify.com/lavidarossi.bv/keyword-suggestions-scraper",
     "mainQuery": "keyword suggestions",
     "mcpTool": "lavidarossi-dot-bv--keyword-suggestions-scraper",
-    "description": "Get autocomplete keyword suggestions from Google, YouTube, Bing, Amazon and DuckDuckGo for any seed keyword, by country and language, with A-Z and question expansion. One row per suggestion.",
-    "price": "$0.80 per 1,000 suggestion rows"
+    "description": "Keyword research tool: export keyword ideas from Google, YouTube, Amazon, Bing and DuckDuckGo autocomplete per country, with A-Z and question expansion, position and word count.",
+    "price": "$0.80 per 1,000 suggestion rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-keyword-suggestions-scraper.html"
   },
   {
     "name": "website-tech-stack-detector",
-    "title": "Website Tech Stack Detector (CMS, Shop, Analytics, Hosting)",
+    "title": "Website Technology Lookup: Tech Stack & Shopify Detector",
     "url": "https://apify.com/lavidarossi.bv/website-tech-stack-detector",
     "mainQuery": "tech stack detector",
     "mcpTool": "lavidarossi-dot-bv--website-tech-stack-detector",
-    "description": "Find out which CMS, shop platform, framework, analytics, ad pixels, CDN and hosting a website uses. Give a list of domains, get one row per site with every technology found and the evidence.",
-    "price": "$1.50 per 1,000 website rows"
+    "description": "Website technology lookup in bulk for lead generation: find the tech stack of any domain list, with CMS, Shopify or WooCommerce, framework, analytics, ad pixels, CDN and hosting, plus versions and evidence.",
+    "price": "$1.50 per 1,000 website rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-website-tech-stack-detector.html"
   },
   {
     "name": "short-video-transcript",
-    "title": "TikTok Transcript & Video to Text (Whisper, timestamps)",
+    "title": "TikTok Transcript: Video to Text with Whisper",
     "url": "https://apify.com/lavidarossi.bv/short-video-transcript",
     "mainQuery": "tiktok transcript",
     "mcpTool": "lavidarossi-dot-bv--short-video-transcript",
-    "description": "TikTok transcript and video to text: transcribe public TikTok videos and direct video or audio links (mp4, mp3, m4a, webm) with Whisper. One row per video: full transcript, timestamped segments, language, duration and the opening hook.",
-    "price": "$10.00 per 1,000 transcript rows; extras: extra minute $10.00 per 1,000"
+    "description": "TikTok transcript and video to text: turn TikTok videos and any mp4 or mp3 link into text with Whisper speech to text. Timestamped segments, detected language, word count and the first 3 seconds as the hook.",
+    "price": "$10.00 per 1,000 transcript rows; extras: extra minute $10.00 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-short-video-transcript.html"
   },
   {
     "name": "tiktok-top-ads-scraper",
-    "title": "TikTok Top Ads Scraper: Creative Center Ads by Country",
+    "title": "TikTok Top Ads Scraper: Creative Center Ad Spy",
     "url": "https://apify.com/lavidarossi.bv/tiktok-top-ads-scraper",
     "mainQuery": "tiktok ads",
     "mcpTool": "lavidarossi-dot-bv--tiktok-top-ads-scraper",
-    "description": "TikTok top ads scraper for the TikTok Creative Center: get top ads by country, industry and campaign objective with ad text, video, CTR score, likes, budget band and landing page. Flags ads that are new since your last run.",
-    "price": "$1.00 per 1,000 ad result rows"
+    "description": "TikTok ad spy: export top ads from TikTok Creative Center by country, industry and objective, with ad caption, video, landing page, CTR score and the new winning ads since your last run.",
+    "price": "$1.00 per 1,000 ad result rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-tiktok-top-ads-scraper.html"
   },
   {
     "name": "youtube-transcript-scraper",
-    "title": "YouTube Transcript Scraper: Bulk Captions with Timestamps",
+    "title": "YouTube Transcript API: Subtitles & Captions in Bulk",
     "url": "https://apify.com/lavidarossi.bv/youtube-transcript-scraper",
     "mainQuery": "youtube transcript",
     "mcpTool": "lavidarossi-dot-bv--youtube-transcript-scraper",
-    "description": "YouTube transcript scraper: get the transcript (captions, subtitles) of any video with timestamps, chapters and the language you pick. Paste video links, channels or playlists; bulk runs in one go. Optional AI summary with your own API key.",
-    "price": "$1.80 per 1,000 transcript rows"
+    "description": "YouTube transcript scraper and API: export subtitles and captions in bulk from videos, channels and playlists. Timestamped segments, chapters, language choice and an optional AI summary.",
+    "price": "$1.80 per 1,000 transcript rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-youtube-transcript-scraper.html"
   },
   {
     "name": "1688-image-search-margin",
-    "title": "1688 Image Search: Factory Suppliers + Margin",
+    "title": "1688 Scraper: Image Search Product Sourcing + Margin",
     "url": "https://apify.com/lavidarossi.bv/1688-image-search-margin",
     "mainQuery": "1688",
     "mcpTool": "lavidarossi-dot-bv--1688-image-search-margin",
-    "description": "1688 image search for product sourcing: give a product image from 1688, Taobao or Tmall and get matching 1688 suppliers with price in CNY and USD, sales, repurchase rate and supplier years, plus landed cost and gross margin against your sell price.",
-    "price": "$3.50 per 1,000 supplier match rows; extras: margin calculation $1.00 per 1,000"
+    "description": "1688 scraper for product sourcing: reverse image search a product photo on 1688 and get China factory suppliers with CNY and USD prices, MOQ, sales, landed cost and gross margin per match.",
+    "price": "$2.00 per 1,000 supplier match rows; extras: margin calculation $1.00 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-1688-image-search-margin.html"
   },
   {
     "name": "google-play-scraper",
-    "title": "Google Play Scraper: Apps, Reviews, Keyword Rank",
+    "title": "Google Play Scraper: Reviews, Apps & ASO Keyword Rank",
     "url": "https://apify.com/lavidarossi.bv/google-play-scraper",
     "mainQuery": "google play",
     "mcpTool": "lavidarossi-dot-bv--google-play-scraper",
-    "description": "Scrape Google Play without an API key: app details, ratings, star histogram, install band, reviews without reviewer names, search results and your app's rank for a keyword, by country and language.",
-    "price": "$0.10 per 1,000 rows; extras: app details $1.90, search result $0.40, keyword rank $2.90 per 1,000"
+    "description": "Google Play scraper for app reviews and app store optimization (ASO): export Play Store app details, ratings, installs and reviews, and check an app's search rank per keyword and country. No reviewer names.",
+    "price": "$0.10 per 1,000 rows; extras: app details $1.90 per 1,000, search result $0.40 per 1,000, keyword rank $2.90 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-google-play-scraper.html"
+  },
+  {
+    "name": "app-store-scraper",
+    "title": "App Store Scraper: iOS Reviews, Apps & ASO Keyword Rank",
+    "url": "https://apify.com/lavidarossi.bv/app-store-scraper",
+    "mainQuery": "app store scraper",
+    "mcpTool": "lavidarossi-dot-bv--app-store-scraper",
+    "description": "App Store scraper for iOS app reviews and app store optimization (ASO): export Apple App Store app details, ratings and reviews, and check search rank per keyword and country. No reviewer names.",
+    "price": "$0.20 per 1,000 rows; extras: app details $1.80 per 1,000, keyword rank $1.80 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-app-store-scraper.html"
+  },
+  {
+    "name": "ats-jobs-scraper",
+    "title": "Jobs Scraper: Greenhouse, Lever & Ashby Job Listings",
+    "url": "https://apify.com/lavidarossi.bv/ats-jobs-scraper",
+    "mainQuery": "jobs scraper",
+    "mcpTool": "lavidarossi-dot-bv--ats-jobs-scraper",
+    "description": "Jobs scraper for Greenhouse, Lever and Ashby: export open job listings from company job boards with location, team and pay when the API returns it. Useful for hiring signals and job boards.",
+    "price": "$2.00 per 1,000 job rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-ats-jobs-scraper.html"
+  },
+  {
+    "name": "browser-extension-scraper",
+    "title": "Chrome Web Store Scraper: Extensions, Firefox & Edge Add-ons",
+    "url": "https://apify.com/lavidarossi.bv/browser-extension-scraper",
+    "mainQuery": "chrome web store",
+    "mcpTool": "lavidarossi-dot-bv--browser-extension-scraper",
+    "description": "Chrome Web Store scraper for Chrome extensions, Firefox add-ons and Edge add-ons by ID or link: users, ratings, version, updates, permissions, badges and changes since your last run.",
+    "price": "$0.80 per 1,000 extension rows; extras: extension by id or link $0.40 per 1,000, change detected $0.50 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-browser-extension-scraper.html"
+  },
+  {
+    "name": "google-flights-scraper",
+    "title": "Google Flights Scraper: Flight Prices & Airfare Tracker",
+    "url": "https://apify.com/lavidarossi.bv/google-flights-scraper",
+    "mainQuery": "google flights",
+    "mcpTool": "lavidarossi-dot-bv--google-flights-scraper",
+    "description": "Google Flights scraper and airfare tracker: export Google Flights results for a route and date with airline, times, duration, stops and price. Run it on a schedule to track flight prices.",
+    "price": "$0.90 per 1,000 flight rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-google-flights-scraper.html"
+  },
+  {
+    "name": "government-tenders-scraper",
+    "title": "Government Tenders Scraper: Public Procurement UK & EU TED",
+    "url": "https://apify.com/lavidarossi.bv/government-tenders-scraper",
+    "mainQuery": "government tenders",
+    "mcpTool": "lavidarossi-dot-bv--government-tenders-scraper",
+    "description": "Government tenders and public procurement scraper for UK Contracts Finder and EU TED: buyer, CPV, value and deadline. Filter by keyword, CPV, country and value; get only new tenders and RFPs.",
+    "price": "$1.50 per 1,000 tender notice rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-government-tenders-scraper.html"
+  },
+  {
+    "name": "pdf-text-extractor",
+    "title": "PDF to Text & JSON: PDF Parser with Text per Page",
+    "url": "https://apify.com/lavidarossi.bv/pdf-text-extractor",
+    "mainQuery": "pdf to text",
+    "mcpTool": "lavidarossi-dot-bv--pdf-text-extractor",
+    "description": "PDF to text and PDF to JSON: extract text per page and metadata from PDF URLs, exported as JSON or CSV. Failed and scanned PDFs are reported and not charged. No OCR.",
+    "price": "$3.00 per 1,000 PDF with text rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-pdf-text-extractor.html"
+  },
+  {
+    "name": "podcast-directory-scraper",
+    "title": "Podcast Scraper: Apple Podcasts, Episodes & RSS Feeds",
+    "url": "https://apify.com/lavidarossi.bv/podcast-directory-scraper",
+    "mainQuery": "podcast scraper",
+    "mcpTool": "lavidarossi-dot-bv--podcast-directory-scraper",
+    "description": "Podcast scraper for Apple Podcasts and RSS feeds: search by keyword and country or give show IDs or feed URLs. Export shows, podcast episodes, durations, release cadence and new episodes.",
+    "price": "$0.50 per 1,000 rows; extras: show details $1.00 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-podcast-directory-scraper.html"
+  },
+  {
+    "name": "seo-audit-tool",
+    "title": "SEO Audit & On-Page SEO Checker: Bulk, Schema, AI Crawlers",
+    "url": "https://apify.com/lavidarossi.bv/seo-audit-tool",
+    "mainQuery": "seo audit",
+    "mcpTool": "lavidarossi-dot-bv--seo-audit-tool",
+    "description": "SEO audit and on-page SEO checker for page URLs in bulk: title, meta tags, headings, schema, Open Graph, AI crawler rules in robots.txt, sitemap, llms.txt and a 0-100 score with changes since the last run.",
+    "price": "$3.00 per 1,000 audited page rows; extras: change report $1.00 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-seo-audit-tool.html"
+  },
+  {
+    "name": "shopify-app-store-scraper",
+    "title": "Shopify App Store Scraper: Apps, Pricing Plans & Ratings",
+    "url": "https://apify.com/lavidarossi.bv/shopify-app-store-scraper",
+    "mainQuery": "shopify app store",
+    "mcpTool": "lavidarossi-dot-bv--shopify-app-store-scraper",
+    "description": "Shopify App Store scraper: export Shopify apps by link, category or sitemap with pricing plans, rating, star counts, developer, badges and changes since your last run. Useful for SaaS pricing research.",
+    "price": "$2.00 per 1,000 app rows; extras: change detected $1.00 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-shopify-app-store-scraper.html"
+  },
+  {
+    "name": "shopify-products-scraper",
+    "title": "Shopify Scraper: Products, Prices & Competitor Price Monitoring",
+    "url": "https://apify.com/lavidarossi.bv/shopify-products-scraper",
+    "mainQuery": "shopify scraper",
+    "mcpTool": "lavidarossi-dot-bv--shopify-products-scraper",
+    "description": "Shopify scraper for competitor price monitoring: export products, variants, prices and availability from Shopify stores with a public product feed, and track new and removed items per run.",
+    "price": "$0.80 per 1,000 product rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-shopify-products-scraper.html"
+  },
+  {
+    "name": "sitemap-urls-scraper",
+    "title": "Sitemap Scraper & URL Extractor: All URLs of a Website",
+    "url": "https://apify.com/lavidarossi.bv/sitemap-urls-scraper",
+    "mainQuery": "url extractor",
+    "mcpTool": "lavidarossi-dot-bv--sitemap-urls-scraper",
+    "description": "Sitemap scraper and URL extractor: get all URLs of a website from its XML sitemaps, with robots.txt discovery, nested sitemap indexes, .xml.gz files, lastmod filter and added or removed URLs per run.",
+    "price": "$0.20 per 1,000 sitemap URL rows",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-sitemap-urls-scraper.html"
   }
 ]
