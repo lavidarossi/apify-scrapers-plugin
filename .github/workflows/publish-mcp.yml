@@ -55,7 +55,22 @@ jobs:
       - name: Authenticate to MCP Registry
         run: ./mcp-publisher login github-oidc
 
+      - name: Skip when the registry already lists this version
+        id: listed
+        run: |
+          set -euo pipefail
+          version="$(jq -r .version server.json)"
+          name="$(jq -r .name server.json)"
+          if curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=${name}" \
+            | jq -e --arg v "$version" '.servers[] | select(.server.version == $v)' >/dev/null; then
+            echo "registry already lists $name $version: nothing to publish"
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish server to MCP Registry
+        if: steps.listed.outputs.done != 'true'
         run: ./mcp-publisher publish
 
       - name: Check the registry lists this version
