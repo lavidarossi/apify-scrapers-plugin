@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/shopify-app-store-scraper
 
 A Shopify App Store scraper for Shopify apps, pricing plans and ratings. A Shopify App Store scraper for app market research and competitor tracking. Give it app links, category links or turn on the full sitemap, and get one row per app from its public listing page on apps.shopify.com: every pricing plan with price, period, trial and features, the rating with the count per star, the developer, the Built for Shopify badge, launch date, languages, integrations and categories. With Track changes on, a run saves only apps that are new or that changed since the run before, with a list of what changed.
 
-Tool: [Shopify App Store Scraper: Apps, Pricing Plans & Ratings](https://apify.com/lavidarossi.bv/shopify-app-store-scraper) on Apify. Price: $2.00 per 1,000 app rows; extras: change detected $1.00 per 1,000. No subscription.
+Tool: [Shopify App Store Scraper: Shopify Apps, Pricing Plans, Ratings](https://apify.com/lavidarossi.bv/shopify-app-store-scraper) on Apify. Price: $2.00 per 1,000 app rows; extras: change detected $1.00 per 1,000. No subscription.
 
 ## Sample data
 

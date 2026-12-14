@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/seo-audit-tool
 
 An SEO audit tool and on-page SEO checker for page URLs in bulk. SEO audit tool for a list of URLs. You give the pages; the Actor reads robots.txt, the sitemap and llms.txt of each host, follows each page's redirects one hop at a time (headers only), downloads the final HTML once, and runs 25 on-page and technical checks: title and meta description (present, length), one h1, canonical, noindex, language, viewport, word count, image alt text, JSON-LD schema (types and invalid blocks), Open Graph and Twitter tags, hreflang, HTTPS, redirect hops, HSTS, CSP and nosniff headers, robots.txt and sitemap presence, whether the page is listed in the sitemap, llms.txt, and whether ChatGPT, Claude and Perplexity search crawlers may read the page. Each page gets a 0-100 score with every check marked pass or fail. With change tracking on, each row also shows the score of the previous audit of the same URL, the score change, and which checks newly failed or were fixed.
 
-Tool: [SEO Audit & On-Page SEO Checker: Bulk, Schema, AI Crawlers](https://apify.com/lavidarossi.bv/seo-audit-tool) on Apify. Price: $3.00 per 1,000 audited page rows; extras: change report $1.00 per 1,000. No subscription.
+Tool: [SEO Checker & Bulk SEO Audit: Meta Tags, Schema Markup](https://apify.com/lavidarossi.bv/seo-audit-tool) on Apify. Price: $3.00 per 1,000 audited page rows; extras: change report $1.00 per 1,000. No subscription.
 
 ## Sample data
 

@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/tiktok-shop-scraper
 
 TikTok Shop scraper for product research and sales tracking. Paste product links, store links, category links or keywords for one TikTok Shop market (US, UK, Thailand, Vietnam, Malaysia, the Philippines or Singapore) and get one row per product: title, price, original price, units sold, rating, reviews, stock and the public shop ID and name. Run it on a schedule and each row also shows how many units the product sold since the previous run and in the last 24 hours, so you see which products are selling right now and not only which sold well once.
 
-Tool: [TikTok Shop Scraper: Products, Prices & Units Sold](https://apify.com/lavidarossi.bv/tiktok-shop-scraper) on Apify. Price: $2.50 per 1,000 product rows; extras: sales delta $6.00 per 1,000. No subscription.
+Tool: [TikTok Shop Scraper: Products, Units Sold & Sales Tracker](https://apify.com/lavidarossi.bv/tiktok-shop-scraper) on Apify. Price: $2.50 per 1,000 product rows; extras: sales delta $6.00 per 1,000. No subscription.
 
 ## Sample data
 

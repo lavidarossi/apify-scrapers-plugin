@@ -1,8 +1,33 @@
 {
   "name": "apify-scrapers",
-  "description": "Ads, e-commerce, Shopify, app store, jobs, tenders, SEO, flights, podcasts, PDF and transcript scrapers on Apify as MCP tools, plus a skill that picks the right one.",
-  "version": "1.1.0",
-  "author": { "name": "lavidarossi.bv", "url": "https://apify.com/lavidarossi.bv" },
+  "description": "Ads, e-commerce, SEO, app store, jobs, tenders and transcript scrapers on Apify as MCP tools, plus a skill that picks the right one.",
+  "version": "1.2.0",
+  "author": {
+    "name": "lavidarossi.bv",
+    "url": "https://apify.com/lavidarossi.bv"
+  },
   "homepage": "https://apify.com/lavidarossi.bv",
-  "keywords": ["apify", "scraper", "mcp", "google-ads", "tiktok-shop", "taobao", "1688", "youtube-transcript", "google-play"]
+  "keywords": [
+    "apify",
+    "scraper",
+    "mcp",
+    "google-ads",
+    "tiktok-shop",
+    "taobao",
+    "1688",
+    "shopify",
+    "woocommerce",
+    "seo",
+    "sitemap",
+    "app-store",
+    "google-play",
+    "jobs",
+    "tenders",
+    "lei",
+    "pdf",
+    "google-flights",
+    "podcast",
+    "markdown",
+    "youtube-transcript"
+  ]
 }

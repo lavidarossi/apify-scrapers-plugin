@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/pdf-text-extractor
 
 A PDF to text and PDF to JSON parser: text per page from PDF URLs. Give this Actor a list of PDF URLs. It downloads each file, reads its text layer and saves one row per PDF with the text split by page and basic metadata. It does not do OCR: a scanned PDF without a text layer is reported as no_text and is not charged.
 
-Tool: [PDF to Text & JSON: PDF Parser with Text per Page](https://apify.com/lavidarossi.bv/pdf-text-extractor) on Apify. Price: $3.00 per 1,000 PDF with text rows. No subscription.
+Tool: [PDF Text Extractor: PDF to Text, PDF to JSON & PDF Parser](https://apify.com/lavidarossi.bv/pdf-text-extractor) on Apify. Price: $3.00 per 1,000 pdf with text rows. No subscription.
 
 ## Sample data
 

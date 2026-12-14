@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/app-store-scraper
 
 An App Store scraper for iOS app reviews, app details and app store optimization (ASO) keyword rank. An App Store Scraper for app research and app store optimisation (ASO). Give it numeric app IDs or App Store links to get app details, ratings and reviews per country. Give it search terms to get search results, and the position of the apps you track. It reads Apple's public iTunes Lookup API, Search API and customer review feed without a login or an API key. Reviewer names and profile links are never saved.
 
-Tool: [App Store Scraper: iOS Reviews, Apps & ASO Keyword Rank](https://apify.com/lavidarossi.bv/app-store-scraper) on Apify. Price: $0.20 per 1,000 rows; extras: app details $1.80 per 1,000, keyword rank $1.80 per 1,000. No subscription.
+Tool: [ASO Keyword Rank Tracker & App Store Scraper: iOS Reviews](https://apify.com/lavidarossi.bv/app-store-scraper) on Apify. Price: $0.20 per 1,000 rows; extras: app details $1.80, keyword rank $1.80 per 1,000. No subscription.
 
 ## Sample data
 

@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/tiktok-top-ads-scraper
 
 Get TikTok top ads from the TikTok Creative Center (ads.tiktok.com/business/creativecenter), the public library where TikTok shows the best-performing ads per market. Pick countries, a period, sort orders, industries and campaign objectives; the Actor returns one row per ad with the ad text, the video, TikTok's CTR score, likes, budget band and, with details on, the landing page and every country the ad ran in. Schedule it and it tells you which ads are new since the last run.
 
-Tool: [TikTok Top Ads Scraper: Creative Center Ads by Country](https://apify.com/lavidarossi.bv/tiktok-top-ads-scraper) on Apify. Price: $1.00 per 1,000 ad result rows. No subscription.
+Tool: [TikTok Ads Scraper: Creative Center Top Ads & Ad Spy](https://apify.com/lavidarossi.bv/tiktok-top-ads-scraper) on Apify. Price: $0.70 per 1,000 ad result rows. No subscription.
 
 ## Sample data
 

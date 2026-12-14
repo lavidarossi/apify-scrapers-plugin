@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper
 
 Taobao scraper for Taobao and Tmall products. Give keywords (Chinese or English), category IDs, shop IDs or Taobao catalogue links; the Actor returns one row per product with the full title, the price in CNY and in USD, the promo label, free shipping, the main image, the category and the shop. Turn on details to add the image gallery, the category path, the ships-from city, Tmall or Taobao, and the review count. Prices are converted with the European Central Bank reference rate of the day, and every row says which rate and date it used.
 
-Tool: [Taobao Scraper: Taobao & Tmall Products in USD](https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper) on Apify. Price: $2.50 per 1,000 product rows; extras: product detail $1.50 per 1,000. No subscription.
+Tool: [Taobao Scraper & Tmall Scraper: Taobao Products in USD](https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper) on Apify. Price: $1.80 per 1,000 product rows; extras: product detail $1.50 per 1,000. No subscription.
 
 ## Sample data
 

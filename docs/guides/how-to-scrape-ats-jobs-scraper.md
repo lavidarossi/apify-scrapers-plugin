@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/ats-jobs-scraper
 
 A jobs scraper for Greenhouse, Lever and Ashby job listings. A job board scraper for the companies you name. Give it Greenhouse, Lever or Ashby board links, or company board names, and get one row per open job with title, location, team and pay when the API returns it. It reads the public job board APIs of these three systems without a login or API key.
 
-Tool: [Jobs Scraper: Greenhouse, Lever & Ashby Job Listings](https://apify.com/lavidarossi.bv/ats-jobs-scraper) on Apify. Price: $2.00 per 1,000 job rows. No subscription.
+Tool: [Greenhouse, Lever & Ashby Jobs Scraper: Job Listings](https://apify.com/lavidarossi.bv/ats-jobs-scraper) on Apify. Price: $0.35 per 1,000 job rows. No subscription.
 
 ## Sample data
 

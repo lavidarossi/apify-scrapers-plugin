@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/government-tenders-scraper
 
 A government tenders scraper for public procurement notices and RFPs from the UK and the EU. Government tenders scraper for public procurement leads. It reads the two official open feeds: UK Contracts Finder (the OCDS search API) and the EU's Tenders Electronic Daily (TED Search API v3), and saves one row per notice with the same columns for both: title, buyer organisation, buyer country, CPV codes, estimated value and currency, tender deadline, procedure, contract type and the link to the official notice. Choose open tenders, contract awards or planned procurements, filter by keyword, CPV code, buyer country, minimum value and open deadline, and on a schedule keep only notices not saved by an earlier run. No login, no API key, no browser.
 
-Tool: [Government Tenders Scraper: Public Procurement UK & EU TED](https://apify.com/lavidarossi.bv/government-tenders-scraper) on Apify. Price: $1.50 per 1,000 tender notice rows. No subscription.
+Tool: [Government Tenders: UK Contracts Finder & EU TED Tenders](https://apify.com/lavidarossi.bv/government-tenders-scraper) on Apify. Price: $1.50 per 1,000 tender notice rows. No subscription.
 
 ## Sample data
 

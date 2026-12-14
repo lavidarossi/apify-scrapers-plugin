@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/google-play-scraper
 
 A Google Play Scraper for app research and app store optimisation (ASO). Give it app IDs or Play Store links to get app details, rating, star histogram, install band, price and reviews. Give it search terms to get the search results in each country, and the position of the apps you track. It reads the public Play Store web pages without a login or an API key. Reviewer names and photos are never saved.
 
-Tool: [Google Play Scraper: Apps, Reviews, Keyword Rank](https://apify.com/lavidarossi.bv/google-play-scraper) on Apify. Price: $0.10 per 1,000 rows; extras: app details $1.90, search result $0.40, keyword rank $2.90 per 1,000. No subscription.
+Tool: [Google Play Scraper: Play Store Reviews & ASO Keyword Rank](https://apify.com/lavidarossi.bv/google-play-scraper) on Apify. Price: $0.10 per 1,000 rows; extras: app details $1.90, search result $0.40, keyword rank $2.90 per 1,000. No subscription.
 
 ## Sample data
 

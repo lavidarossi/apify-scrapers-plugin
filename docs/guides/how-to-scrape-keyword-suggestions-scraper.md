@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/keyword-suggestions-scraper
 
 This Actor reads the public autocomplete of Google, YouTube, Bing, Amazon and DuckDuckGo, the same suggestions you see while typing in the search box. Give it seed keywords such as running shoes, pick the engines and a country, and it returns one row per suggestion with its position. Turn on A-Z or question expansion to get hundreds of long-tail ideas per seed. It does not log in and needs no API key.
 
-Tool: [Keyword Suggestions Scraper: Google Autocomplete, YouTube, Bing](https://apify.com/lavidarossi.bv/keyword-suggestions-scraper) on Apify. Price: $0.80 per 1,000 suggestion rows. No subscription.
+Tool: [Keyword Research: Google, YouTube & Amazon Autocomplete](https://apify.com/lavidarossi.bv/keyword-suggestions-scraper) on Apify. Price: $0.80 per 1,000 suggestion rows. No subscription.
 
 ## Sample data
 

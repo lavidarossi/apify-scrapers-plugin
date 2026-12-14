@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/sitemap-urls-scraper
 
 A sitemap scraper and URL extractor: get all URLs of a website from its XML sitemaps. Sitemap URLs scraper for SEO and content work. Give it domains, homepage URLs or sitemap URLs; it reads each site's robots.txt, follows its Sitemap lines (or tries /sitemap.xml and /sitemap_index.xml), opens nested sitemap indexes and gzipped .xml.gz files, and saves one row per page URL with lastmod, changefreq, priority, the number of images and the hreflang alternates listed for it, plus the sitemap file it came from. Filter by text in the URL or by lastmod date. With change tracking on, a run returns only the URLs that were added to or removed from the sitemaps since the run before. Plain HTTP requests, no browser.
 
-Tool: [Sitemap Scraper & URL Extractor: All URLs of a Website](https://apify.com/lavidarossi.bv/sitemap-urls-scraper) on Apify. Price: $0.20 per 1,000 sitemap URL rows. No subscription.
+Tool: [Sitemap Extractor & XML Sitemap Scraper: All Website URLs](https://apify.com/lavidarossi.bv/sitemap-urls-scraper) on Apify. Price: $0.20 per 1,000 sitemap url rows. No subscription.
 
 ## Sample data
 

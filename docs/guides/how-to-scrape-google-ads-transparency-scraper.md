@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/google-ads-transparency-scraper
 
 This Actor reads the public Google Ads Transparency Center (adstransparency.google.com) and returns one row per ad creative: who runs it, the ad format, when it was first and last shown, and a link to the ad. Give it advertiser domains such as nike.com or advertiser IDs (AR followed by 20 digits), and optionally a country.
 
-Tool: [Google Ads Transparency Scraper: Ads Library by Domain](https://apify.com/lavidarossi.bv/google-ads-transparency-scraper) on Apify. Price: $1.50 per 1,000 ad result rows. No subscription.
+Tool: [Google Ads Library Scraper: Transparency Center Competitor Ads](https://apify.com/lavidarossi.bv/google-ads-transparency-scraper) on Apify. Price: $0.45 per 1,000 ad result rows. No subscription.
 
 ## Sample data
 

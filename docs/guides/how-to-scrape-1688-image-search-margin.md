@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/1688-image-search-margin
 
 1688 image search for product sourcing. Give one or more product images (from 1688, Taobao or Tmall) and your sell price; the Actor finds the products 1688 shows as similar and returns one row per supplier match: title, price in CNY and USD, units sold, repurchase rate, supplier name, years on 1688, ships-from city and service badges. Every row also has the landed cost per unit (product + your shipping estimate + your fees) and, when you give a sell price, the gross profit and gross margin. Turn on details for the minimum order quantity, the price tiers and the unit weight.
 
-Tool: [1688 Image Search: Factory Suppliers + Margin](https://apify.com/lavidarossi.bv/1688-image-search-margin) on Apify. Price: $3.50 per 1,000 supplier match rows; extras: margin calculation $1.00 per 1,000. No subscription.
+Tool: [1688 Scraper: Image Search Product Sourcing + Margin](https://apify.com/lavidarossi.bv/1688-image-search-margin) on Apify. Price: $0.90 per 1,000 supplier match rows; extras: margin calculation $1.00 per 1,000. No subscription.
 
 ## Sample data
 

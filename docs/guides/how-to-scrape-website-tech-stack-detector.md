@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/website-tech-stack-detector
 
 This Actor opens the homepage of each website you give it, the way a browser does, and reads the HTML and response headers for known fingerprints: CMS (WordPress, Wix, Squarespace, Webflow), shop platform (Shopify, WooCommerce, Magento), JavaScript framework (Next.js, Nuxt, React), analytics and ad pixels (Google Analytics, Tag Manager, Meta Pixel, TikTok Pixel), CDN and hosting (Cloudflare, CloudFront, Vercel, Netlify). One row per website, with each technology, its category, a version when the page shows one, and where it was found.
 
-Tool: [Website Tech Stack Detector (CMS, Shop, Analytics, Hosting)](https://apify.com/lavidarossi.bv/website-tech-stack-detector) on Apify. Price: $1.50 per 1,000 website rows. No subscription.
+Tool: [Tech Stack Detector: Website Technology Lookup in Bulk](https://apify.com/lavidarossi.bv/website-tech-stack-detector) on Apify. Price: $1.50 per 1,000 website rows. No subscription.
 
 ## Sample data
 

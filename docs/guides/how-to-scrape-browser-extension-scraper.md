@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/browser-extension-scraper
 
 A Chrome Web Store scraper for Chrome extension stats, plus Firefox add-ons and Edge add-ons. A Chrome Web Store scraper that also reads Firefox Add-ons (addons.mozilla.org) and Microsoft Edge Add-ons, for extension market research, competitor tracking and security reviews. Give it extension IDs or store links, or Firefox search keywords, and get one row per extension per store with the same columns for all three stores: users, rating and rating count, version, last update date, category, manifest version, permissions and host permissions, store badges, website and privacy policy links. With Track changes on, a run saves only extensions that are new or that changed since the run before, with a list of what changed.
 
-Tool: [Chrome Web Store Scraper: Extensions, Firefox & Edge Add-ons](https://apify.com/lavidarossi.bv/browser-extension-scraper) on Apify. Price: $0.80 per 1,000 extension rows; extras: extension by id or link $0.40 per 1,000, change detected $0.50 per 1,000. No subscription.
+Tool: [Chrome Extension Scraper: Web Store, Firefox & Edge Addons](https://apify.com/lavidarossi.bv/browser-extension-scraper) on Apify. Price: $0.80 per 1,000 extension rows; extras: extension by id or link $0.40, change detected $0.50 per 1,000. No subscription.
 
 ## Sample data
 

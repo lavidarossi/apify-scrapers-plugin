@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/podcast-directory-scraper
 
 A podcast scraper for Apple Podcasts shows, podcast episodes and RSS feeds. A podcast scraper for show research, guest booking lists, ad sales and new-episode alerts. Give it keywords to search the Apple Podcasts directory per country, Apple Podcasts show IDs or links, or RSS feed URLs. You get one row per show (genre, episode count, latest episode, average days between episodes, active or not) and one row per episode (title, date, duration, audio link). It reads Apple's public iTunes Search and Lookup API and, if you want, each show's own RSS feed. It does not log in, and it does not save the publisher, author or owner name or the owner's email address.
 
-Tool: [Podcast Scraper: Apple Podcasts, Episodes & RSS Feeds](https://apify.com/lavidarossi.bv/podcast-directory-scraper) on Apify. Price: $0.50 per 1,000 rows; extras: show details $1.00 per 1,000. No subscription.
+Tool: [Apple Podcasts Scraper: Podcast Episodes & Podcast RSS Feeds](https://apify.com/lavidarossi.bv/podcast-directory-scraper) on Apify. Price: $0.50 per 1,000 rows; extras: show details $1.00 per 1,000. No subscription.
 
 ## Sample data
 

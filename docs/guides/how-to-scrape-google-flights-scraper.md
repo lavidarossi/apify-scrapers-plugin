@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/google-flights-scraper
 
 A Google Flights scraper and airfare tracker for flight prices by route and date. A Google Flights scraper for fare tracking. Give it an origin, a destination and a date and get one row per flight option with airline, flight numbers, times, duration, stops and price. It reads the public Google Flights results page without a login or an API key.
 
-Tool: [Google Flights Scraper: Flight Prices & Airfare Tracker](https://apify.com/lavidarossi.bv/google-flights-scraper) on Apify. Price: $0.90 per 1,000 flight rows. No subscription.
+Tool: [Flight Price Tracker & Airfare Tracker: Google Flights Scraper](https://apify.com/lavidarossi.bv/google-flights-scraper) on Apify. Price: $0.60 per 1,000 flight rows. No subscription.
 
 ## Sample data
 

@@ -8,7 +8,7 @@ actor: https://apify.com/lavidarossi.bv/short-video-transcript
 
 Paste public TikTok video links or direct links to a video or audio file, and this Actor writes down what is said. Speech-to-text runs inside the Actor with OpenAI's open Whisper model (base, multilingual), so there is no API key and no extra fee per minute from a third party. Each video gives one row with the full transcript, timestamped segments, the detected language, the duration and the hook: the words spoken in the first seconds, measured from word timestamps.
 
-Tool: [TikTok Transcript & Video to Text (Whisper, timestamps)](https://apify.com/lavidarossi.bv/short-video-transcript) on Apify. Price: $10.00 per 1,000 transcript rows; extras: extra minute $10.00 per 1,000. No subscription.
+Tool: [TikTok Transcript: Video to Text with Whisper](https://apify.com/lavidarossi.bv/short-video-transcript) on Apify. Price: $10.00 per 1,000 transcript rows; extras: extra minute $10.00 per 1,000. No subscription.
 
 ## Sample data
 
