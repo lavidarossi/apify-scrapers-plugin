@@ -1,6 +1,6 @@
 ---
 title: "How to scrape ads, shops, app stores, jobs, tenders, SEO data and transcripts with Apify"
-description: "Guides for 25 pay-per-result Apify scrapers, with sample output, API calls and MCP tool names."
+description: "Guides for 26 pay-per-result Apify scrapers, with sample output, API calls and MCP tool names."
 ---
 
 # Scraper guides
@@ -11,6 +11,7 @@ One guide per Apify Actor, with sample rows, the output fields, an API call and 
 - [How to get all URLs of a website from its sitemaps](guides/how-to-scrape-sitemap-urls-scraper.html) (Actor: [sitemap-urls-scraper](https://apify.com/lavidarossi.bv/sitemap-urls-scraper))
 - [How to run a bulk on-page SEO audit](guides/how-to-scrape-seo-audit-tool.html) (Actor: [seo-audit-tool](https://apify.com/lavidarossi.bv/seo-audit-tool))
 - [How to scrape 1688 suppliers by image](guides/how-to-scrape-1688-image-search-margin.html) (Actor: [1688-image-search-margin](https://apify.com/lavidarossi.bv/1688-image-search-margin))
+- [How to scrape App Store top charts and rank changes by country](guides/how-to-scrape-app-store-top-charts-tool.html) (Actor: [app-store-top-charts-tool](https://apify.com/lavidarossi.bv/app-store-top-charts-tool))
 - [How to scrape Apple App Store apps, reviews and keyword rank](guides/how-to-scrape-app-store-scraper.html) (Actor: [app-store-scraper](https://apify.com/lavidarossi.bv/app-store-scraper))
 - [How to scrape Apple Podcasts shows, episodes and RSS feeds](guides/how-to-scrape-podcast-directory-scraper.html) (Actor: [podcast-directory-scraper](https://apify.com/lavidarossi.bv/podcast-directory-scraper))
 - [How to scrape Google Ads Transparency Center](guides/how-to-scrape-google-ads-transparency-scraper.html) (Actor: [google-ads-transparency-scraper](https://apify.com/lavidarossi.bv/google-ads-transparency-scraper))

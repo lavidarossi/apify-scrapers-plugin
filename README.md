@@ -1,6 +1,6 @@
 # apify-scrapers: Claude Code plugin
 
-25 pay-per-result scrapers on Apify, available to Claude Code as MCP tools, and a skill that tells Claude which one fits
+26 pay-per-result scrapers on Apify, available to Claude Code as MCP tools, and a skill that tells Claude which one fits
 the question.
 
 ## The Actors
@@ -9,6 +9,7 @@ the question.
 | --- | --- | --- | --- |
 | [1688 Scraper: Image Search Product Sourcing + Margin](https://apify.com/lavidarossi.bv/1688-image-search-margin) | 1688 scraper for product sourcing: reverse image search a product photo on 1688 and get China factory suppliers with CNY and USD prices, MOQ, sales, landed cost and gross margin per match | $0.90 per 1,000 supplier match rows; extras: margin calculation $1.00 per 1,000 | [guide](https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-1688-image-search-margin.html) |
 | [ASO Keyword Rank Tracker & App Store Scraper: iOS Reviews](https://apify.com/lavidarossi.bv/app-store-scraper) | ASO keyword rank tracker and App Store scraper: check an iOS app's search rank per keyword and country, and export Apple App Store app details, ratings and iOS reviews | $0.20 per 1,000 rows; extras: app details $1.80, keyword rank $1.80 per 1,000 | [guide](https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-app-store-scraper.html) |
+| [App Store Top Charts: Rankings by Country & Rank Changes](https://apify.com/lavidarossi.bv/app-store-top-charts-tool) | App Store top charts per country: the top free and top paid apps (up to 100 each) with rank, rating, ratings count, price and version, and which apps are new, climbed, dropped or left the chart since your last run | $0.20 per 1,000 chart entry rows; extras: app details $0.50, rank change $0.50 per 1,000 | [guide](https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-app-store-top-charts-tool.html) |
 | [Greenhouse, Lever & Ashby Jobs Scraper: Job Listings](https://apify.com/lavidarossi.bv/ats-jobs-scraper) | Greenhouse, Lever and Ashby jobs scraper: export open job listings from company job boards with location, team and pay when the API returns it | $0.35 per 1,000 job rows | [guide](https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-ats-jobs-scraper.html) |
 | [Chrome Extension Scraper: Web Store, Firefox & Edge Addons](https://apify.com/lavidarossi.bv/browser-extension-scraper) | Chrome extension scraper for the Chrome Web Store, Firefox addons and Edge addons by ID or link: users, ratings, version, updates, permissions, badges and changes since your last run | $0.80 per 1,000 extension rows; extras: extension by id or link $0.40, change detected $0.50 per 1,000 | [guide](https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-browser-extension-scraper.html) |
 | [GLEIF LEI Lookup: Legal Entity Identifier, Parent & ISIN](https://apify.com/lavidarossi.bv/gleif-lei-company-tool) | GLEIF LEI lookup on the official GLEIF index by company name, LEI or ISIN: legal name, addresses, registry number, status, direct and top parent, subsidiaries and ISINs | $1.50 per 1,000 lei record rows; extras: parent lookup $2.00 per 1,000 | [guide](https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-gleif-lei-company-tool.html) |
@@ -57,7 +58,7 @@ claude mcp add --transport http apify-scrapers "$(jq -r '.mcpServers["apify-scra
 
 ## What is inside
 
-- `plugins/apify-scrapers/.mcp.json`: the Apify MCP server (`https://mcp.apify.com`) limited to these 25 Actors. The
+- `plugins/apify-scrapers/.mcp.json`: the Apify MCP server (`https://mcp.apify.com`) limited to these 26 Actors. The
   token comes from `APIFY_TOKEN` in your environment; nothing is stored in this repo.
 - `plugins/apify-scrapers/skills/apify-scrapers/SKILL.md`: which Actor to use for which question, example inputs, and
   how to read the results.
@@ -68,6 +69,6 @@ The MCP server is Apify's own hosted server. This repo only selects the tools.
 
 One "how to scrape" page per Actor, with sample rows, fields, an API call and the MCP tool name:
 https://lavidarossi.github.io/apify-scrapers-plugin/ (sources in `docs/guides/`). `docs/llms.txt` and `docs/actors.json`
-list all 25 Actors for LLM crawlers and scripts.
+list all 26 Actors for LLM crawlers and scripts.
 
 `server.json` is the entry for the official MCP Registry.

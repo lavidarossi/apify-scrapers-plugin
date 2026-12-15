@@ -20,6 +20,16 @@
     "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-app-store-scraper.html"
   },
   {
+    "name": "app-store-top-charts-tool",
+    "title": "App Store Top Charts: Rankings by Country & Rank Changes",
+    "url": "https://apify.com/lavidarossi.bv/app-store-top-charts-tool",
+    "mainQuery": "app store top charts",
+    "mcpTool": "lavidarossi-dot-bv--app-store-top-charts-tool",
+    "description": "App Store top charts per country: the top free and top paid apps (up to 100 each) with rank, rating, ratings count, price and version, and which apps are new, climbed, dropped or left the chart since your last run.",
+    "price": "$0.20 per 1,000 chart entry rows; extras: app details $0.50, rank change $0.50 per 1,000",
+    "guide": "https://lavidarossi.github.io/apify-scrapers-plugin/guides/how-to-scrape-app-store-top-charts-tool.html"
+  },
+  {
     "name": "ats-jobs-scraper",
     "title": "Greenhouse, Lever & Ashby Jobs Scraper: Job Listings",
     "url": "https://apify.com/lavidarossi.bv/ats-jobs-scraper",
