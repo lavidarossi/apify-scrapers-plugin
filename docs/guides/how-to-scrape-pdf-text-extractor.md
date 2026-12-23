@@ -1,22 +1,29 @@
 ---
-title: "How to extract text from PDFs per page"
-description: "PDF to text and PDF to JSON: extract text per page and metadata from PDF URLs, exported as JSON or CSV. Failed and scanned PDFs are reported and not charged. No OCR."
+title: "How to extract PDF text page by page as JSON"
+description: "Extract the text of each page from a list of PDF links as JSON or CSV, with page numbers and metadata. Scanned or broken PDFs are reported, not charged."
 actor: https://apify.com/lavidarossi.bv/pdf-text-extractor
 ---
 
-# How to extract text from PDFs per page
+# How to extract PDF text page by page as JSON
 
-A PDF to text and PDF to JSON parser: text per page from PDF URLs. Give this Actor a list of PDF URLs. It downloads each file, reads its text layer and saves one row per PDF with the text split by page and basic metadata. It does not do OCR: a scanned PDF without a text layer is reported as no_text and is not charged.
+This PDF page extractor takes a list of PDF links and returns the text of each page with its page number, as JSON, CSV or Excel. Each PDF is one row with a status (ok, no_text or error), the page count, the title, language, PDF version and dates. That makes it a simple PDF parser for reports, manuals, filings and other files you want to search, quote by page or feed to an LLM. It reads the text layer of a PDF and does not do OCR: a scanned PDF is reported as no_text and costs nothing. It returns text, not split PDF files.
 
-Tool: [PDF Text Extractor: PDF to Text, PDF to JSON & PDF Parser](https://apify.com/lavidarossi.bv/pdf-text-extractor) on Apify. Price: $3.00 per 1,000 pdf with text rows. No subscription.
+Tool: [PDF Page Extractor & PDF Parser: Text per Page as JSON](https://apify.com/lavidarossi.bv/pdf-text-extractor) on Apify. Price: $3.00 per 1,000 PDF with text rows. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Extract the text of a PDF page by page](https://apify.com/lavidarossi.bv/pdf-text-extractor/examples/irs-form-w9-text): Downloads a public PDF and returns its text page by page as JSON, with the number of pages and file details. The example reads the W-9 form of the IRS.
+- [Turn a research paper PDF into text for AI](https://apify.com/lavidarossi.bv/pdf-text-extractor/examples/research-paper-pdf-to-text): Gives the text of an arXiv paper page by page, so you can quote the right page or load it into a RAG pipeline. The example reads Attention Is All You Need, 15 pages.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `url` | `status` | `message` | `finalUrl` | `pageCount` | `pagesExtracted` |
-| --- | --- | --- | --- | --- | --- |
-| https://www.irs.gov/pub/irs-pdf/fw9.pdf | ok |  | https://www.irs.gov/pub/irs-pdf/fw9.pdf | 6 | 6 |
+| URL | Status | Pages | Title | Pages without text | Truncated | Message |
+| --- | --- | --- | --- | --- | --- | --- |
+| https://www.irs.gov/pub/irs-pdf/fw9.pdf | ok | 6 | Form W-9 (Rev. March 2024) | 0 | false |  |
 
 ## What each row contains
 
@@ -51,7 +58,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~pdf-text-extractor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"pdfUrls": ["https://www.irs.gov/pub/irs-pdf/fw9.pdf"], "maxPagesPerPdf": 200, "maxFileSizeMb": 20, "maxResults": 10}'
+  -d '{"pdfUrls":["https://www.irs.gov/pub/irs-pdf/fw9.pdf"]}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/pdf-text-extractor` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--pdf-text-extractor`.
@@ -62,10 +69,7 @@ Input used above:
 {
   "pdfUrls": [
     "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
-  ],
-  "maxPagesPerPdf": 200,
-  "maxFileSizeMb": 20,
-  "maxResults": 10
+  ]
 }
 ```
 

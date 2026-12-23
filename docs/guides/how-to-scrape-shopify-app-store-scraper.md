@@ -1,23 +1,31 @@
 ---
-title: "How to scrape the Shopify App Store"
-description: "Shopify App Store scraper: export Shopify apps by link, category or sitemap with pricing plans, rating, star counts, developer, badges and changes since your last run. Useful for SaaS pricing research."
+title: "How to track Shopify app rankings, pricing and ratings"
+description: "Track Shopify apps: category rankings, pricing plans, ratings and new apps from the Shopify App Store. Get only what changed since the last run."
 actor: https://apify.com/lavidarossi.bv/shopify-app-store-scraper
 ---
 
-# How to scrape the Shopify App Store
+# How to track Shopify app rankings, pricing and ratings
 
-A Shopify App Store scraper for Shopify apps, pricing plans and ratings. A Shopify App Store scraper for app market research and competitor tracking. Give it app links, category links or turn on the full sitemap, and get one row per app from its public listing page on apps.shopify.com: every pricing plan with price, period, trial and features, the rating with the count per star, the developer, the Built for Shopify badge, launch date, languages, integrations and categories. With Track changes on, a run saves only apps that are new or that changed since the run before, with a list of what changed.
+This Shopify app tracker reads the public Shopify App Store (apps.shopify.com) and gives you one row per app: its position in the category, every pricing plan with price, period, trial and features, the rating with the number of reviews per star, the developer, the Built for Shopify badge, launch date, languages, integrations and categories. Give it app links, category links, or all apps in the store's sitemap. With Track changes on, a scheduled run saves only new apps and apps that changed, with a list of what changed: a new price, an extra plan, a rating drop or a lost badge. No Shopify account is needed, and no review texts or reviewer names are collected.
 
-Tool: [Shopify App Store Scraper: Shopify Apps, Pricing Plans, Ratings](https://apify.com/lavidarossi.bv/shopify-app-store-scraper) on Apify. Price: $2.00 per 1,000 app rows; extras: change detected $1.00 per 1,000. No subscription.
+Tool: [Shopify App Tracker: App Store Rankings, Pricing & Ratings](https://apify.com/lavidarossi.bv/shopify-app-store-scraper) on Apify. Price: $2.00 per 1,000 app rows; extras: change detected $1.00 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Compare Shopify product review apps](https://apify.com/lavidarossi.bv/shopify-app-store-scraper/examples/product-review-apps): Reads Judge.me and the top apps in the product reviews category of the Shopify App Store with rating, number of reviews, price, free plan and rank in the category.
+- [Compare pricing plans of Shopify apps](https://apify.com/lavidarossi.bv/shopify-app-store-scraper/examples/shopify-app-pricing-plans): Gets every pricing plan of a list of Shopify apps with plan name, monthly price, free plan and free trial. The example compares Judge.me, Loox and Okendo.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `appHandle` | `name` | `url` | `priceCurrency` | `appId` | `tagline` |
-| --- | --- | --- | --- | --- | --- |
-| judgeme | Judge.me Product Reviews App | https://apps.shopify.com/judgeme | THB | 8cada0f5da411a64e756606bb036f1ed | Sell more with unlimited product reviews, UGC, star ratings,... |
-| google-reviews-trust-badge | Reputon Google Reviews | https://apps.shopify.com/google-reviews-trust-badge | THB | 02390e57cc10c164770a62f5ff798ec9 | Display & Collect Google Reviews: daily auto-sync, AI summar... |
+| App | Developer | Rating | Reviews | Lowest paid USD | Price currency | Free plan |
+| --- | --- | --- | --- | --- | --- | --- |
+| Judge.me Product Reviews App | Judge.me | 5 | 51145 | 14.99 | THB | true |
+| EC ‑ Google Reviews | Entangle Commerce | 5 | 629 | 4.99 | THB | true |
+| Reputon Google Reviews | Reputon | 5 | 1584 | 6.98 | THB | false |
 
 ## What each row contains
 
@@ -37,7 +45,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `rating` | Average rating out of 5; null when the app has no reviews |
 | `reviewCount` | Number of reviews |
 | `ratingCounts` | Number of reviews per star: star5, star4, star3, star2, star1 |
-| `pricingSummary` | Pricing line of the listing, for example Free plan available. Free trial available |
+| `pricingSummary` | Pricing line of the listing, for example Free plan available. Free trial available. |
 | `hasFreePlan` | True when the listing offers a free plan |
 | `hasFreeTrial` | True when the listing or a plan offers a free trial |
 | `lowestPaidPriceUsd` | Lowest price of a paid plan in USD; null when no plan has a price |
@@ -54,7 +62,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `categoryRank` | Position of the app in that category (1 = first) |
 | `sitemapLastmod` | Last change date from the sitemap, when found there |
 | `changeType` | With Track changes on: first-seen, changed or unchanged; otherwise null |
-| `changes` | With Track changes on: each changed field with its value before and after; otherwise null |
+| `changes` | With Track changes on: each changed field with its value before and after (first-seen: every tracked field, before null); otherwise null |
 | `scrapedAt` | When the page was read (ISO 8601) |
 
 ## Run it in three ways
@@ -66,7 +74,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~shopify-app-store-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"appUrls": ["https://apps.shopify.com/judgeme"], "categories": ["marketing-and-conversion-social-trust-product-reviews"], "maxAppsPerCategory": 5, "allApps": false, "sitemapUpdatedSince": "2026-12-01", "trackChanges": false, "includeUnchanged": false, "maxResults": 10, "proxyConfiguration": {"useApifyProxy": true}}'
+  -d '{"appUrls":["https://apps.shopify.com/judgeme"],"categories":["marketing-and-conversion-social-trust-product-reviews"],"maxAppsPerCategory":5,"maxResults":10,"proxyConfiguration":{"useApifyProxy":true}}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/shopify-app-store-scraper` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--shopify-app-store-scraper`.
@@ -82,10 +90,6 @@ Input used above:
     "marketing-and-conversion-social-trust-product-reviews"
   ],
   "maxAppsPerCategory": 5,
-  "allApps": false,
-  "sitemapUpdatedSince": "2026-12-01",
-  "trackChanges": false,
-  "includeUnchanged": false,
   "maxResults": 10,
   "proxyConfiguration": {
     "useApifyProxy": true

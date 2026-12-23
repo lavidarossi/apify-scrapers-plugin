@@ -1,23 +1,32 @@
 ---
-title: "How to scrape the Chrome Web Store, Firefox and Edge add-ons"
-description: "Chrome Web Store scraper for Chrome extensions, Firefox add-ons and Edge add-ons by ID or link: users, ratings, version, updates, permissions, badges and changes since your last run."
+title: "How to scrape Firefox addons, Chrome extensions and Edge add-ons"
+description: "Export users, ratings, versions and permissions of Firefox addons, Chrome extensions and Edge add-ons. Search Mozilla Add-ons by keyword and track changes."
 actor: https://apify.com/lavidarossi.bv/browser-extension-scraper
 ---
 
-# How to scrape the Chrome Web Store, Firefox and Edge add-ons
+# How to scrape Firefox addons, Chrome extensions and Edge add-ons
 
-A Chrome Web Store scraper for Chrome extension stats, plus Firefox add-ons and Edge add-ons. A Chrome Web Store scraper that also reads Firefox Add-ons (addons.mozilla.org) and Microsoft Edge Add-ons, for extension market research, competitor tracking and security reviews. Give it extension IDs or store links, or Firefox search keywords, and get one row per extension per store with the same columns for all three stores: users, rating and rating count, version, last update date, category, manifest version, permissions and host permissions, store badges, website and privacy policy links. With Track changes on, a run saves only extensions that are new or that changed since the run before, with a list of what changed.
+Get Firefox addons, Chrome extensions and Microsoft Edge add-ons as rows with the same columns: users, rating and rating count, version, last update date, category, manifest version, permissions and host permissions, store badges, and website and privacy policy links. Search Firefox addons by keyword through the official Mozilla Add-ons API (addons.mozilla.org), and look up Chrome Web Store and Edge extensions by ID or store link. Use it to size a niche, to follow competitor extensions, or to list the permissions of the extensions your company allows. With Track changes on, a run saves only extensions that are new or changed since the run before, with a list of what changed. No account and no API key.
 
-Tool: [Chrome Extension Scraper: Web Store, Firefox & Edge Addons](https://apify.com/lavidarossi.bv/browser-extension-scraper) on Apify. Price: $0.80 per 1,000 extension rows; extras: extension by id or link $0.40, change detected $0.50 per 1,000. No subscription.
+Tool: [Firefox Addons & Chrome Extension Scraper: Users, Permissions](https://apify.com/lavidarossi.bv/browser-extension-scraper) on Apify. Price: $0.80 per 1,000 extension rows; extras: extension by ID or link $0.40, change detected $0.50 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Compare dark mode extensions on Chrome, Firefox and Edge](https://apify.com/lavidarossi.bv/browser-extension-scraper/examples/dark-mode-extensions): Puts Dark Reader on Chrome, Firefox and Edge next to the top Firefox add-ons for dark mode, with users, rating, version, last update and permissions in one table.
+- [Check which permissions a Chrome extension asks for](https://apify.com/lavidarossi.bv/browser-extension-scraper/examples/chrome-extension-permissions): Reads the permissions, host permissions and version of Chrome extensions from their store pages, so you can review them before you allow them at work. The example checks Dark Reader and Google Translate.
+- [Rank Firefox ad blockers by number of users](https://apify.com/lavidarossi.bv/browser-extension-scraper/examples/firefox-ad-blockers-by-users): Searches Firefox Add-ons for ad blocker and sorts the results by daily users, with rating, weekly downloads, version and last update. Change the words to rank any other kind of add-on.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `store` | `extensionId` | `slug` | `name` | `url` | `summary` |
-| --- | --- | --- | --- | --- | --- |
-| edge | ifoakfbpdcdoeenechcleahebpibofpc |  | Dark Reader | https://microsoftedge.microsoft.com/addons/detail/ifoakfbpdc... | Dark mode for every website. Take care of your eyes, use dar... |
-| firefox | 855413 | darkreader | Dark Reader | https://addons.mozilla.org/en-US/firefox/addon/darkreader/ | Dark mode for every website. Take care of your eyes, use dar... |
+| Store | Name | Users | Rating | Ratings | Version | Last update |
+| --- | --- | --- | --- | --- | --- | --- |
+| chrome | Dark Reader | 7000000 | 4.28 | 13325 | 4.9.135 | 2026-11-06T11:24:40.000Z |
+| firefox | Dark Mode | 51850 | 3.18 | 226 | 2.3.0 | 2020-07-17T18:15:11Z |
+| edge | Dark Reader | 2611725 | 4.6 | 1389 | 4.9.135 | 2026-11-06T01:05:35.072Z |
 
 ## What each row contains
 
@@ -60,7 +69,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `searchQuery` | Firefox keyword the add-on was found with |
 | `searchRank` | Position in the Firefox search results (1 = first) |
 | `changeType` | With Track changes on: first-seen, changed or unchanged; otherwise null |
-| `changes` | With Track changes on: each changed field with its value before and after; otherwise null |
+| `changes` | With Track changes on: each changed field with its value before and after (first-seen: every tracked field with before null); otherwise null |
 | `scrapedAt` | When the store was read (ISO 8601) |
 
 ## Run it in three ways
@@ -72,7 +81,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~browser-extension-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"chromeExtensions": ["https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh"], "firefoxAddons": ["darkreader"], "edgeExtensions": ["ifoakfbpdcdoeenechcleahebpibofpc"], "firefoxSearch": ["dark mode"], "maxSearchResults": 5, "firefoxSort": "relevance", "trackChanges": false, "includeUnchanged": false, "maxResults": 10, "proxyConfiguration": {"useApifyProxy": false}}'
+  -d '{"chromeExtensions":["https://chromewebstore.google.com/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh"],"firefoxAddons":["darkreader"],"edgeExtensions":["ifoakfbpdcdoeenechcleahebpibofpc"],"firefoxSearch":["dark mode"],"maxSearchResults":5,"maxResults":10,"proxyConfiguration":{"useApifyProxy":false}}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/browser-extension-scraper` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--browser-extension-scraper`.
@@ -94,9 +103,6 @@ Input used above:
     "dark mode"
   ],
   "maxSearchResults": 5,
-  "firefoxSort": "relevance",
-  "trackChanges": false,
-  "includeUnchanged": false,
   "maxResults": 10,
   "proxyConfiguration": {
     "useApifyProxy": false

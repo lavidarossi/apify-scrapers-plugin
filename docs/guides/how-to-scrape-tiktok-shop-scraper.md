@@ -1,14 +1,20 @@
 ---
-title: "How to scrape TikTok Shop products and units sold"
-description: "Scrape TikTok Shop products in the US, UK and Southeast Asia: price, units sold, rating and shop. Schedule it to get units sold per day for each product."
+title: "How to find winning products on TikTok Shop"
+description: "Find winning TikTok Shop products by units sold per day. Track products, stores and categories in the US, UK and Southeast Asia with price, stock and rating."
 actor: https://apify.com/lavidarossi.bv/tiktok-shop-scraper
 ---
 
-# How to scrape TikTok Shop products and units sold
+# How to find winning products on TikTok Shop
 
-TikTok Shop scraper for product research and sales tracking. Paste product links, store links, category links or keywords for one TikTok Shop market (US, UK, Thailand, Vietnam, Malaysia, the Philippines or Singapore) and get one row per product: title, price, original price, units sold, rating, reviews, stock and the public shop ID and name. Run it on a schedule and each row also shows how many units the product sold since the previous run and in the last 24 hours, so you see which products are selling right now and not only which sold well once.
+This winning product finder shows which TikTok Shop products sell right now, not only which sold well once. Paste product links, store links, category links or keywords for one market (US, UK, Thailand, Vietnam, Malaysia, the Philippines or Singapore) and get one row per product with title, price, original price, units sold, rating, reviews, stock and shop. Run it on a schedule and from the second run each row also shows the units sold since the run before, in the last 24 hours and per day. New products in a store, category or keyword are marked. It reads public TikTok Shop pages and does not log in.
 
-Tool: [TikTok Shop Scraper: Products, Units Sold & Sales Tracker](https://apify.com/lavidarossi.bv/tiktok-shop-scraper) on Apify. Price: $2.50 per 1,000 product rows; extras: sales delta $6.00 per 1,000. No subscription.
+Tool: [TikTok Shop Winning Product Finder: Units Sold per Day](https://apify.com/lavidarossi.bv/tiktok-shop-scraper) on Apify. Price: $2.50 per 1,000 product rows; extras: sales delta $6.00 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Track units sold of TikTok Shop products](https://apify.com/lavidarossi.bv/tiktok-shop-scraper/examples/track-tiktok-shop-sales): Paste TikTok Shop product links and get price, units sold, rating and shop name. Run the task again later and each row shows how many units were sold since the last check and the sales per day.
 
 ## Sample data
 

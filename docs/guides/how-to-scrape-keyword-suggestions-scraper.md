@@ -1,14 +1,23 @@
 ---
-title: "How to scrape Google, YouTube, Bing and Amazon autocomplete"
-description: "Export autocomplete keyword ideas from Google, YouTube, Bing, Amazon and DuckDuckGo per country: A-Z and question expansion, position, word count."
+title: "How to export Google autosuggest keywords in bulk"
+description: "Get Google autosuggest keywords in bulk, plus YouTube, Amazon, Bing and DuckDuckGo suggestions, per country and language. A-Z and question expansion."
 actor: https://apify.com/lavidarossi.bv/keyword-suggestions-scraper
 ---
 
-# How to scrape Google, YouTube, Bing and Amazon autocomplete
+# How to export Google autosuggest keywords in bulk
 
-This Actor reads the public autocomplete of Google, YouTube, Bing, Amazon and DuckDuckGo, the same suggestions you see while typing in the search box. Give it seed keywords such as running shoes, pick the engines and a country, and it returns one row per suggestion with its position. Turn on A-Z or question expansion to get hundreds of long-tail ideas per seed. It does not log in and needs no API key.
+This Google autosuggest scraper collects the terms people see while they type in a search box. Give it seed keywords such as running shoes, pick the engines (Google, YouTube, Amazon, Bing, DuckDuckGo) and a country and language, and get one row per suggestion with its position. Turn on A-Z expansion (seed + a, seed + b) or question expansion (how, what, why, best, vs) to get hundreds of long-tail keyword ideas per seed. Autosuggest shows what people search for, not how often: there is no search volume in the data. No login, no API key.
 
-Tool: [Keyword Research: Google, YouTube & Amazon Autocomplete](https://apify.com/lavidarossi.bv/keyword-suggestions-scraper) on Apify. Price: $0.80 per 1,000 suggestion rows. No subscription.
+Tool: [Google Autosuggest Scraper: YouTube, Amazon & Bing Keywords](https://apify.com/lavidarossi.bv/keyword-suggestions-scraper) on Apify. Price: $0.80 per 1,000 suggestion rows. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Get Google and YouTube suggestions for a keyword](https://apify.com/lavidarossi.bv/keyword-suggestions-scraper/examples/running-shoes-keywords): Collects the search suggestions that Google and YouTube show in the US when someone types running shoes. Good for content ideas, product names and keyword lists.
+- [Get Amazon search suggestions for a product](https://apify.com/lavidarossi.bv/keyword-suggestions-scraper/examples/amazon-search-suggestions): Collects what Amazon suggests in the US when shoppers type water bottle plus every letter of the alphabet. Useful for listing titles and backend keywords.
+- [Find questions people type in Google about a topic](https://apify.com/lavidarossi.bv/keyword-suggestions-scraper/examples/questions-people-type-in-google): Asks Google for your topic with question words in front, such as what, how, why and can, and returns the questions it suggests. The example uses solar panels.
+- [Find YouTube video ideas from search suggestions](https://apify.com/lavidarossi.bv/keyword-suggestions-scraper/examples/youtube-keyword-ideas): Collects what YouTube suggests when people type home workout plus every letter of the alphabet. Each phrase is a video topic that viewers already search for.
 
 ## Sample data
 

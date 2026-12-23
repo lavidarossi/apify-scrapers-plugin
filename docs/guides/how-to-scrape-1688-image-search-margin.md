@@ -1,14 +1,20 @@
 ---
-title: "How to scrape 1688 suppliers by image"
-description: "1688 image search: find 1688 factory suppliers for a product photo, with CNY and USD prices, MOQ, sales, landed cost and gross margin per match."
+title: "How to find 1688 suppliers by photo and calculate product margin"
+description: "Give a product photo and your sell price: get 1688 suppliers with USD price, landed cost, profit and gross margin per unit, after shipping and fees."
 actor: https://apify.com/lavidarossi.bv/1688-image-search-margin
 ---
 
-# How to scrape 1688 suppliers by image
+# How to find 1688 suppliers by photo and calculate product margin
 
-1688 image search for product sourcing. Give one or more product images (from 1688, Taobao or Tmall) and your sell price; the Actor finds the products 1688 shows as similar and returns one row per supplier match: title, price in CNY and USD, units sold, repurchase rate, supplier name, years on 1688, ships-from city and service badges. Every row also has the landed cost per unit (product + your shipping estimate + your fees) and, when you give a sell price, the gross profit and gross margin. Turn on details for the minimum order quantity, the price tiers and the unit weight.
+A product margin calculator that finds the supplier for you. Give a product image (a 1688, Taobao or Tmall image link), your sell price, your shipping estimate and your fees. The Actor looks up the products 1688 shows as similar and returns one row per supplier match with the price in CNY and USD, the landed cost per unit, the gross profit and the gross margin. Each row also has units sold, repurchase rate, supplier name, years on 1688, ships-from city and service badges, so you can shortlist suppliers on more than price. Turn on details for the minimum order quantity, the price tiers and the unit weight, when 1688 shows them. It works like a 1688 scraper without a login.
 
-Tool: [1688 Scraper: Image Search Product Sourcing + Margin](https://apify.com/lavidarossi.bv/1688-image-search-margin) on Apify. Price: $0.90 per 1,000 supplier match rows; extras: margin calculation $1.00 per 1,000. No subscription.
+Tool: [1688 Product Margin Calculator: Find Suppliers by Image](https://apify.com/lavidarossi.bv/1688-image-search-margin) on Apify. Price: $0.90 per 1,000 supplier match rows; extras: margin calculation $1.00 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Find 1688 suppliers for a product photo and see the margin](https://apify.com/lavidarossi.bv/1688-image-search-margin/examples/margin-check-from-photo): Paste a product image link and get matching 1688 suppliers with price, sales and supplier score. Shipping, marketplace fees and your gross margin at a sell price of 9.99 USD are worked out per offer.
 
 ## Sample data
 
@@ -16,7 +22,9 @@ Example rows from the Actor's output, trimmed to the main columns:
 
 | Title | Price (USD) | Landed cost (USD) | Sell price (USD) | Gross margin (%) | Units sold | Supplier |
 | --- | --- | --- | --- | --- | --- | --- |
-| 狗狗磨牙洁齿咬棍橡胶带绳宠物玩具去牙垢解闷大中小型犬通用跨境 | 0.21 | 2.91 | 9.99 | 70.9 | 6329 | 义乌市喵鲸宠物用品有限公司 |
+| 狗狗磨牙洁齿咬棍橡胶带绳宠物玩具去牙垢解闷大中小型犬通用跨境 | 0.21 | 2.91 | 9.99 | 70.9 | 1517 | 义乌市喵鲸宠物用品有限公司 |
+| 跨境热卖小狗狗玩具球不烂磨牙绳结宠物猫狗用品宠物犬亚马逊爆款 | 0.17 | 2.87 | 9.99 | 71.3 | 13120 | 义乌市麒顺宠物用品有限公司 |
+| 狗玩具耐咬磨牙解闷小型2-3个月幼犬泰迪博美柯基布条玩具球 | 0.62 | 3.32 | 9.99 | 66.7 | 16 | 义乌市奕於贸易有限公司 |
 
 ## What each row contains
 
@@ -38,9 +46,9 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `features` | Product feature tags 1688 shows |
 | `isSuperFactory` | True when 1688 marks the supplier as a super factory |
 | `isPowerfulMerchant` | True when 1688 marks the supplier as a powerful merchant (实力商家) |
-| `moq` | Minimum order quantity. Null when details are off |
-| `priceTiers` | Price per unit by order quantity: minQuantity, priceCny, priceUsd. Null when details are off |
-| `unitWeightKg` | Weight per unit 1688 lists. Null when details are off or 1688 lists none |
+| `moq` | Minimum order quantity. Only on rows with detailFetched true |
+| `priceTiers` | Price per unit by order quantity: minQuantity, priceCny, priceUsd. Only on rows with detailFetched true |
+| `unitWeightKg` | Weight per unit 1688 lists. Only on rows with detailFetched true where 1688 lists a weight (most product pages list none) |
 | `sellPriceUsd` | Your sell price for this image. Null when you gave none |
 | `productCostUsd` | priceUsd: the product part of the landed cost |
 | `shippingUsd` | Shipping per unit: your per-unit estimate, or unit weight x your per-kg rate, or 0 |

@@ -1,23 +1,31 @@
 ---
-title: "How to scrape Shopify store products and prices"
-description: "Shopify scraper for competitor price monitoring: export products, variants, prices and availability from Shopify stores with a public product feed, and track new and removed items per run."
+title: "How to scrape a Shopify store with products.json"
+description: "Export the products, prices, variants and SKUs of Shopify stores from their public products.json feed to CSV or JSON, or get only new and removed products."
 actor: https://apify.com/lavidarossi.bv/shopify-products-scraper
 ---
 
-# How to scrape Shopify store products and prices
+# How to scrape a Shopify store with products.json
 
-A Shopify scraper for competitor price monitoring: products, prices and stock from any Shopify store. A Shopify product scraper for competitor tracking. Give it store domains and get one row per product with variants, prices and availability, read from each store's public products.json feed. With Track changes on, a run returns only the products that appeared in or disappeared from the feed since the run before.
+This Shopify products.json scraper reads the public product feed of a store and gives you the catalog as rows: title, link, vendor, type, tags, images, description, publish dates, and every variant with SKU, price, compare-at price and availability. Give it one or many store domains. With Track changes on, a scheduled run returns only the products a store added or removed since the run before, so you see the new products of a competitor. It reads robots.txt first and leaves alone a store that disallows the feed. A store without a public feed is skipped with the reason and costs nothing. Stock is yes or no per variant: quantities are not in the feed. No login, no browser.
 
-Tool: [Shopify Scraper: Products, Prices & Competitor Price Monitoring](https://apify.com/lavidarossi.bv/shopify-products-scraper) on Apify. Price: $0.80 per 1,000 product rows. No subscription.
+Tool: [Shopify Products.json Scraper: Prices, Variants, New Products](https://apify.com/lavidarossi.bv/shopify-products-scraper) on Apify. Price: $0.80 per 1,000 product rows. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Export the product catalog of a Shopify store](https://apify.com/lavidarossi.bv/shopify-products-scraper/examples/allbirds-catalog): Reads the public products.json of a Shopify store and returns title, price, compare-at price, variants, availability and images. The example exports products of Allbirds.
+- [Compare prices of two Shopify stores in one table](https://apify.com/lavidarossi.bv/shopify-products-scraper/examples/compare-two-shopify-stores): Reads the products of two or more Shopify stores and puts them in one table with store name, product type, price and discount. The example puts Allbirds next to ColourPop.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `store` | `productId` | `title` | `url` | `vendor` | `productType` |
-| --- | --- | --- | --- | --- | --- |
-| www.allbirds.com | 7215641886800 | Women's Wool Cruiser Slip On - Shadow Blue (Natural White So... | https://www.allbirds.com/products/womens-wool-cruiser-slip-o... | Allbirds |  |
-| www.allbirds.com | 7248903897168 | Men's Varsity Jersey - Light Grey/Verdant Green (Blizzard So... | https://www.allbirds.com/products/mens-varsity-jersey-light-... | Allbirds | Shoes |
+| Store | Product ID | Title | Product link | Vendor | Type | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| www.allbirds.com | 7205165105232 | Anytime No Show Heel Grip Sock - Blizzard | https://www.allbirds.com/products/anytime-no-show-heel-grip | Allbirds | Apparel | ["allbirds::carbon-score => undefined","allbirds::cfId => color-fbc... |
+| www.allbirds.com | 7204718084176 | Allbirds Wool Slipper - Light Tan | https://www.allbirds.com/products/allbirds-slipper | Allbirds | Shoes | ["01/27 RESTOCK","allbirds::carbon-score => undefined","allbirds::c... |
+| www.allbirds.com | 6889961750608 | Anytime No Show Sock - Rugged Beige | https://www.allbirds.com/products/anytime-no-show-sock-rugged-beige | Allbirds | Socks | ["allbirds::carbon-score => 0.71","allbirds::cfId => color-anytime-... |
 
 ## What each row contains
 
@@ -53,7 +61,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~shopify-products-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"stores": ["www.allbirds.com"], "maxProductsPerStore": 10, "trackChanges": false, "maxResults": 10, "proxyConfiguration": {"useApifyProxy": false}}'
+  -d '{"stores":["www.allbirds.com"],"maxProductsPerStore":10}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/shopify-products-scraper` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--shopify-products-scraper`.
@@ -65,12 +73,7 @@ Input used above:
   "stores": [
     "www.allbirds.com"
   ],
-  "maxProductsPerStore": 10,
-  "trackChanges": false,
-  "maxResults": 10,
-  "proxyConfiguration": {
-    "useApifyProxy": false
-  }
+  "maxProductsPerStore": 10
 }
 ```
 

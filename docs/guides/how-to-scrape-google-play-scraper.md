@@ -1,14 +1,22 @@
 ---
-title: "How to scrape Google Play apps, reviews and keyword rank"
-description: "Export Google Play app details, ratings, installs and reviews, and check an app's search rank per keyword and country. No reviewer names."
+title: "How to scrape Google Play: exact installs, reviews and keyword rank"
+description: "Get exact installs, ratings, versions and reviews of Android apps by app ID or search term, per country, and check where an app ranks for a keyword."
 actor: https://apify.com/lavidarossi.bv/google-play-scraper
 ---
 
-# How to scrape Google Play apps, reviews and keyword rank
+# How to scrape Google Play: exact installs, reviews and keyword rank
 
-A Google Play Scraper for app research and app store optimisation (ASO). Give it app IDs or Play Store links to get app details, rating, star histogram, install band, price and reviews. Give it search terms to get the search results in each country, and the position of the apps you track. It reads the public Play Store web pages without a login or an API key. Reviewer names and photos are never saved.
+Google Play shows a rounded number such as 10M+. This scraper also gives you the exact installs: the full install number in the page data, which Google does not show or document. Give app IDs or Play Store links and get installs, rating, star histogram, price, in-app price range, version, update dates, descriptions and reviews of each Android app. Give search terms to get the search results per country and the position of the apps you track, for app store optimization (ASO). Reviews come with text, stars, date, app version and the developer's reply. It reads the public Play Store web pages, without a login or an API key. Reviewer names and photos are never saved.
 
-Tool: [Google Play Scraper: Play Store Reviews & ASO Keyword Rank](https://apify.com/lavidarossi.bv/google-play-scraper) on Apify. Price: $0.10 per 1,000 rows; extras: app details $1.90, search result $0.40, keyword rank $2.90 per 1,000. No subscription.
+Tool: [Google Play Scraper: Exact Installs, Reviews & Keyword Rank](https://apify.com/lavidarossi.bv/google-play-scraper) on Apify. Price: $0.10 per 1,000 rows; extras: app details $1.90, search result $0.40, keyword rank $2.90 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Compare the top meditation apps on Google Play](https://apify.com/lavidarossi.bv/google-play-scraper/examples/meditation-apps-google-play): Searches Google Play in the US for meditation and returns the first 10 apps with rating and price, the position of Headspace, its installs and its newest reviews.
+- [See the installs number behind Google Play's rounded one](https://apify.com/lavidarossi.bv/google-play-scraper/examples/google-play-exact-installs): Google Play shows installs as 1,000,000,000+. The page also holds a more precise number, and this task returns both. The example reads Duolingo, Spotify and WhatsApp.
+- [Collect 1-star Google Play reviews of a competitor](https://apify.com/lavidarossi.bv/google-play-scraper/examples/one-star-android-reviews): Gets the newest 1-star reviews of an Android app with text, date, app version and the developer's reply. The example reads Duolingo. Read what users miss before you build.
 
 ## Sample data
 
@@ -118,7 +126,7 @@ Input used above:
 - Some apps have no rating on the page for a country, even with many installs. score, ratingsCount and histogram are then null.
 - updatedAt can be null for an app that was never updated. releasedAt can be null when the page shows no release date.
 - Reviews are exported for the apps in App IDs, not for apps found by a search.
-- A run that ends with no rows at all (for example only app IDs that do not exist) is marked Failed.
+- A run with no rows because nothing matches (a search term without results, app IDs that do not exist) succeeds with 0 rows, no charge, and says why in the status message. A run with no rows for any other reason is marked Failed.
 - A language Google Play does not have falls back to English.
 - Install numbers are bands. exactInstalls is an undocumented number from the page and can change or disappear.
 - Email addresses and phone numbers are removed from text fields by pattern, so some may remain. The developer contact block is not read (only the website link next to it).

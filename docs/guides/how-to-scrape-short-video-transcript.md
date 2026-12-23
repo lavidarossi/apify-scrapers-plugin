@@ -1,14 +1,20 @@
 ---
-title: "How to scrape TikTok video transcripts"
-description: "Turn TikTok videos and mp4/mp3 links into text with Whisper: timestamped segments, detected language, word count and the first 3 seconds as the hook."
+title: "How to extract the hook and transcript of a TikTok video"
+description: "Extract the spoken hook and the full transcript of TikTok videos, mp4 and mp3 links. Whisper speech to text with timestamps in about 99 languages."
 actor: https://apify.com/lavidarossi.bv/short-video-transcript
 ---
 
-# How to scrape TikTok video transcripts
+# How to extract the hook and transcript of a TikTok video
 
-Paste public TikTok video links or direct links to a video or audio file, and this Actor writes down what is said. Speech-to-text runs inside the Actor with OpenAI's open Whisper model (base, multilingual), so there is no API key and no extra fee per minute from a third party. Each video gives one row with the full transcript, timestamped segments, the detected language, the duration and the hook: the words spoken in the first seconds, measured from word timestamps.
+This hook extractor writes down what is said in the first seconds of a video, and the rest of it too. Paste TikTok links or direct links to a video or audio file (mp4, mov, webm, mp3, m4a, wav) and get one row per video with the hook (the words spoken in the first 3 seconds, or the window you set), the full transcript, timestamped segments, the detected language and the duration. Speech to text runs inside the Actor with OpenAI's open Whisper model, so there is no API key and no third-party fee per minute. The hook comes from word timestamps, not from a guess by an AI model. Use it to study which openings work in a niche, or to turn a list of videos into scripts.
 
-Tool: [TikTok Transcript: Video to Text with Whisper](https://apify.com/lavidarossi.bv/short-video-transcript) on Apify. Price: $10.00 per 1,000 transcript rows; extras: extra minute $10.00 per 1,000. No subscription.
+Tool: [TikTok Hook Extractor & Video Transcript: Speech to Text](https://apify.com/lavidarossi.bv/short-video-transcript) on Apify. Price: $10.00 per 1,000 transcript rows; extras: extra minute $10.00 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Turn a TikTok video into a transcript](https://apify.com/lavidarossi.bv/short-video-transcript/examples/tiktok-video-to-transcript): Paste a TikTok link and get the spoken text with timed parts, the language, the first spoken sentence as the hook and the number of words. The example transcribes a NASA video.
 
 ## Sample data
 

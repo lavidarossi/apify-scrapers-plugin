@@ -1,14 +1,22 @@
 ---
-title: "How to scrape JetBrains Marketplace plugins"
-description: "Scrape JetBrains Marketplace plugins for IntelliJ IDEA and other IDEs: downloads, ratings, pricing, tags, versions and last update date, by ID or keyword."
+title: "How to get JetBrains plugins data: downloads, ratings, versions"
+description: "Search IntelliJ, PyCharm and WebStorm plugins on the JetBrains Marketplace and export downloads, ratings, price model, versions and last update date."
 actor: https://apify.com/lavidarossi.bv/jetbrains-marketplace-scraper
 ---
 
-# How to scrape JetBrains Marketplace plugins
+# How to get JetBrains plugins data: downloads, ratings, versions
 
-A JetBrains plugins scraper for IntelliJ plugin marketplace data. It reads the public JSON API of the JetBrains Marketplace (plugins.jetbrains.com) without a login or an API key. Give it search keywords to get one row per plugin found, with its position, downloads, rating, pricing model, tags and last update date. Give it plugin IDs or plugin links to get a details row per plugin: plain-text description, rating count and star histogram, latest version, compatible IDEs and build range, recent versions with their downloads, and source code, issue tracker and documentation links. Every row says how many days ago the plugin was last updated. Vendor names and contact details are not exported: only the vendor type and the verified badge.
+Get JetBrains plugins as a table. This scraper reads the JetBrains Marketplace (plugins.jetbrains.com) and returns downloads, rating, price model, tags and last update date for every plugin it finds. Search IntelliJ plugins by keyword to size a niche, or give plugin IDs or links for the full record: description, star histogram, latest version, compatible IDEs (IntelliJ IDEA, PyCharm, WebStorm, Android Studio and others), version history with downloads, and source code, issue tracker and documentation links. Every row says how many days ago the plugin was last updated. No login and no API key. Vendor names and contact details are not exported.
 
-Tool: [JetBrains Plugins Scraper: Marketplace Downloads & Ratings](https://apify.com/lavidarossi.bv/jetbrains-marketplace-scraper) on Apify. Price: $1.00 per 1,000 plugin rows; extras: plugin details $1.00 per 1,000. No subscription.
+Tool: [JetBrains Plugins Scraper: IntelliJ Plugins & Download Stats](https://apify.com/lavidarossi.bv/jetbrains-marketplace-scraper) on Apify. Price: $1.00 per 1,000 plugin rows; extras: plugin details $1.00 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Compare Docker plugins for JetBrains IDEs by downloads](https://apify.com/lavidarossi.bv/jetbrains-marketplace-scraper/examples/compare-intellij-docker-plugins): Searches the JetBrains Marketplace for docker and returns the 10 most downloaded plugins with downloads, rating, price model, last update and link. Replace docker with your own keyword to see which plugins lead a topic.
+- [Get download stats of a JetBrains plugin per version](https://apify.com/lavidarossi.bv/jetbrains-marketplace-scraper/examples/jetbrains-plugin-download-stats): Give the plugin IDs or links and get total downloads, rating, supported IDE builds and the five newest versions with their own download counts. The example reads Docker, GitHub Copilot and Python.
+- [Find paid JetBrains plugins for databases](https://apify.com/lavidarossi.bv/jetbrains-marketplace-scraper/examples/paid-jetbrains-plugins): Lists paid database plugins on the JetBrains Marketplace with downloads, rating and last update. Useful before you build or price a plugin: change the keyword to your own topic.
 
 ## Sample data
 

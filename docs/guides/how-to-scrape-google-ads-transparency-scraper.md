@@ -1,14 +1,21 @@
 ---
-title: "How to scrape Google Ads Transparency Center"
-description: "Scrape the Google Ads Transparency Center (Google ads library) by domain or advertiser ID: ad format, first and last shown, preview link, country."
+title: "How to look up Google Ads by website"
+description: "See which Google ads a website runs: text, image and video ads from the Ads Transparency Center with first and last date shown, per country. CSV or JSON."
 actor: https://apify.com/lavidarossi.bv/google-ads-transparency-scraper
 ---
 
-# How to scrape Google Ads Transparency Center
+# How to look up Google Ads by website
 
-This Actor reads the public Google Ads Transparency Center (adstransparency.google.com) and returns one row per ad creative: who runs it, the ad format, when it was first and last shown, and a link to the ad. Give it advertiser domains such as nike.com or advertiser IDs (AR followed by 20 digits), and optionally a country.
+See Google ads by website: give a domain such as nike.com, or an advertiser ID, and get one row for every ad it runs. The Actor reads the public Google Ads Transparency Center and returns the advertiser, the ad format (text, image or video), an image or preview, the first and last date the ad was shown, the number of days between them and a link to the ad. Pick one country or all of them. Ads that have run for months are the ones a competitor keeps paying for, and a weekly run shows which ads are new. Google shows no spend or impressions for normal ads, so they are not in the data.
 
-Tool: [Google Ads Library Scraper: Transparency Center Competitor Ads](https://apify.com/lavidarossi.bv/google-ads-transparency-scraper) on Apify. Price: $0.45 per 1,000 ad result rows. No subscription.
+Tool: [Google Ads by Website: Ads Transparency Center Scraper](https://apify.com/lavidarossi.bv/google-ads-transparency-scraper) on Apify. Price: $0.45 per 1,000 ad result rows. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [See which Google ads a website runs](https://apify.com/lavidarossi.bv/google-ads-transparency-scraper/examples/ads-for-a-domain): Enter a domain and get its ads from the Google Ads Transparency Center with advertiser, format, first and last day shown, days running, image and link. The example looks up nike.com.
+- [Find the YouTube and video ads of a competitor](https://apify.com/lavidarossi.bv/google-ads-transparency-scraper/examples/competitor-google-video-ads): Lists the video ads a company shows through Google in one country, with the number of days each ad has been running. The example looks up video ads of adidas.com in the US.
 
 ## Sample data
 
@@ -16,7 +23,9 @@ Example rows from the Actor's output, trimmed to the main columns:
 
 | Advertiser | Format | First shown | Last shown | Days running | Ad page | Query |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nike, Inc. | TEXT | 2026-11-22T13:04:46.000Z | 2026-11-26T17:16:15.000Z | 4 | https://adstransparency.google.com/advertiser/AR1673507632351228723... | AR16735076323512287233 |
+| Nike, Inc. | TEXT | 2026-12-13T05:02:31.000Z | 2026-12-23T11:01:48.000Z | 10 | https://adstransparency.google.com/advertiser/AR1673507632351228723... | nike.com |
+| Nike, Inc. | TEXT | 2026-12-13T05:03:46.000Z | 2026-12-23T11:01:25.000Z | 10 | https://adstransparency.google.com/advertiser/AR1673507632351228723... | nike.com |
+| Nike, Inc. | TEXT | 2026-12-13T05:08:42.000Z | 2026-12-23T11:00:23.000Z | 10 | https://adstransparency.google.com/advertiser/AR1673507632351228723... | nike.com |
 
 ## What each row contains
 

@@ -1,23 +1,32 @@
 ---
-title: "How to get all URLs of a website from its sitemaps"
-description: "Sitemap scraper and URL extractor: get all URLs of a website from its XML sitemaps, with robots.txt discovery, nested sitemap indexes, .xml.gz files, lastmod filter and added or removed URLs per run."
+title: "How to monitor a sitemap and get all URLs of a website"
+description: "Extract all URLs and lastmod dates from the sitemap.xml of any website, or monitor sitemaps and get only the new and removed pages since the last run."
 actor: https://apify.com/lavidarossi.bv/sitemap-urls-scraper
 ---
 
-# How to get all URLs of a website from its sitemaps
+# How to monitor a sitemap and get all URLs of a website
 
-A sitemap scraper and URL extractor: get all URLs of a website from its XML sitemaps. Sitemap URLs scraper for SEO and content work. Give it domains, homepage URLs or sitemap URLs; it reads each site's robots.txt, follows its Sitemap lines (or tries /sitemap.xml and /sitemap_index.xml), opens nested sitemap indexes and gzipped .xml.gz files, and saves one row per page URL with lastmod, changefreq, priority, the number of images and the hreflang alternates listed for it, plus the sitemap file it came from. Filter by text in the URL or by lastmod date. With change tracking on, a run returns only the URLs that were added to or removed from the sitemaps since the run before. Plain HTTP requests, no browser.
+Use it as a sitemap extractor to get every URL a website lists, or as a sitemap monitor to get only the pages that were added or removed since the last run. Give it domains, homepage links or sitemap links, up to 1,000 sites per run. It finds each site's sitemap.xml files through robots.txt, opens nested sitemap indexes and gzipped files, and saves one row per page with lastmod, changefreq, priority, number of images, hreflang alternates and the sitemap file it came from. Filter by text in the URL (such as /blog/) or by lastmod date. It reads sitemaps only, with plain HTTP requests: pages that are not in a sitemap are not found.
 
-Tool: [Sitemap Extractor & XML Sitemap Scraper: All Website URLs](https://apify.com/lavidarossi.bv/sitemap-urls-scraper) on Apify. Price: $0.20 per 1,000 sitemap url rows. No subscription.
+Tool: [Sitemap Monitor & Sitemap Extractor: New Pages, All URLs](https://apify.com/lavidarossi.bv/sitemap-urls-scraper) on Apify. Price: $0.20 per 1,000 sitemap URL rows. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Get all URLs from a website's sitemap](https://apify.com/lavidarossi.bv/sitemap-urls-scraper/examples/yoast-sitemap-urls): Finds the sitemap of a site through robots.txt, follows sitemap index files and returns every page URL with its last modified date. The example reads the first 10 URLs per run from yoast.com.
+- [Find pages a website changed in the last 30 days](https://apify.com/lavidarossi.bv/sitemap-urls-scraper/examples/pages-changed-last-30-days): Reads the sitemap of a site and keeps only the URLs with a last modified date in the past 30 days. The example shows what yoast.com updated, a quick way to follow a competitor's content.
+- [Monitor a sitemap for new and removed pages](https://apify.com/lavidarossi.bv/sitemap-urls-scraper/examples/monitor-sitemap-for-new-pages): Remembers the URLs of a site and, from the second run on, returns only pages that were added or removed since the last run. Add a schedule to follow a site every day. The example watches crawlee.dev.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `url` | `lastmod` | `changefreq` | `priority` | `imageCount` | `sitemapUrl` |
-| --- | --- | --- | --- | --- | --- |
-| https://yoast.com/seo-blog/ | 2026-12-02T14:15:40+00:00 |  |  | 0 | https://yoast.com/post-sitemap.xml |
-| https://yoast.com/how-to-remove-www-from-your-url/ | 2018-11-13T13:37:51+00:00 |  |  | 1 | https://yoast.com/post-sitemap.xml |
+| URL | Last modified | Change frequency | Priority | Images | Sitemap file | Site |
+| --- | --- | --- | --- | --- | --- | --- |
+| https://crawlee.dev/blog |  | weekly | 0.5 | 0 | https://crawlee.dev/sitemap.xml | crawlee.dev |
+| https://yoast.com/seo-blog/ | 2026-12-18T13:08:55+00:00 |  |  | 0 | https://yoast.com/post-sitemap.xml | yoast.com |
+| https://yoast.com/how-to-remove-www-from-your-url/ | 2018-11-13T13:37:51+00:00 |  |  | 1 | https://yoast.com/post-sitemap.xml | yoast.com |
 
 ## What each row contains
 
@@ -31,7 +40,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `alternates` | Alternate language versions listed for the URL (xhtml:link): hreflang and href. Empty when none; null on removed rows |
 | `sitemapUrl` | The sitemap file the URL was read from; null on removed rows |
 | `site` | Host name of the input line the row belongs to |
-| `changeType` | added or removed when change tracking is on, otherwise null |
+| `changeType` | added or removed when change tracking is on (baseline on a first run with Save the list on the first tracked run), otherwise null |
 | `scrapedAt` | When the row was read (ISO 8601) |
 
 ## Run it in three ways
@@ -43,7 +52,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~sitemap-urls-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"sites": ["dtb-web.com", "yoast.com"], "maxUrlsPerSite": 10, "urlContains": ["/blog/"], "modifiedSince": "2026-11-01", "modifiedWithinDays": 0, "trackChanges": false, "maxResults": 20}'
+  -d '{"sites":["crawlee.dev","yoast.com"],"maxUrlsPerSite":10,"maxResults":20}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/sitemap-urls-scraper` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--sitemap-urls-scraper`.
@@ -53,16 +62,10 @@ Input used above:
 ```json
 {
   "sites": [
-    "dtb-web.com",
+    "crawlee.dev",
     "yoast.com"
   ],
   "maxUrlsPerSite": 10,
-  "urlContains": [
-    "/blog/"
-  ],
-  "modifiedSince": "2026-11-01",
-  "modifiedWithinDays": 0,
-  "trackChanges": false,
   "maxResults": 20
 }
 ```

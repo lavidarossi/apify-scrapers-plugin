@@ -1,14 +1,20 @@
 ---
-title: "How to scrape Taobao and Tmall products"
-description: "Taobao scraper for Taobao and Tmall: export products by keyword, category or shop with CNY and USD prices, images, shop and category. No login."
+title: "How to scrape Tmall and Taobao products with prices in USD"
+description: "Search Taobao and Tmall products by keyword, category or shop and export titles, prices in CNY and USD, images and shop names. No account or cookies needed."
 actor: https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper
 ---
 
-# How to scrape Taobao and Tmall products
+# How to scrape Tmall and Taobao products with prices in USD
 
-Taobao scraper for Taobao and Tmall products. Give keywords (Chinese or English), category IDs, shop IDs or Taobao catalogue links; the Actor returns one row per product with the full title, the price in CNY and in USD, the promo label, free shipping, the main image, the category and the shop. Turn on details to add the image gallery, the category path, the ships-from city, Tmall or Taobao, and the review count. Prices are converted with the European Central Bank reference rate of the day, and every row says which rate and date it used.
+Tmall scraper and Taobao scraper in one. Give keywords in Chinese or English, category IDs, shop IDs or Taobao catalogue links, and get one row per product: the full title, the price in CNY and in USD, the promo label, free shipping, the main image, the category and the shop. Sort by best sellers or by lowest price. Turn on details for the image gallery, the category path, the ships-from city, whether it is Tmall or Taobao, and the review count. Prices are converted with the European Central Bank reference rate of the day, and every row says which rate and date it used. It reads Taobao's public catalogue pages, so it needs no account and no cookies. Taobao shows visitors the first 20 products per keyword and sort order, or 60 for a shop.
 
-Tool: [Taobao Scraper & Tmall Scraper: Taobao Products in USD](https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper) on Apify. Price: $1.80 per 1,000 product rows; extras: product detail $1.50 per 1,000. No subscription.
+Tool: [Tmall Scraper & Taobao Scraper: Product Prices in USD](https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper) on Apify. Price: $1.80 per 1,000 product rows; extras: product detail $1.50 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Find best selling Taobao and Tmall products by keyword](https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper/examples/taobao-best-sellers-search): Searches Taobao and Tmall for a keyword sorted by sales and returns title, price in CNY and USD, promo label, free shipping, shop and link. Chinese words work best; the example is Bluetooth earphones.
 
 ## Sample data
 
@@ -29,9 +35,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `catalogueCode` | Code Taobao uses for the product in catalogue links; pass it back as a /list/item/<code>.htm link |
 | `platform` | tmall or taobao. Null when details are off |
 | `priceCny` | Current price in Chinese yuan, promo included |
-| `originalPriceCny` | Price before the promo in Chinese yuan |
 | `priceUsd` | priceCny converted to US dollars with fxRateCnyToUsd, rounded to cents |
-| `originalPriceUsd` | originalPriceCny in US dollars |
 | `promoLabel` | Promo label Taobao shows, for example 特价秒杀 (flash sale). Null when there is none |
 | `freeShipping` | True when Taobao marks the product as free shipping |
 | `imageUrl` | Main product image |

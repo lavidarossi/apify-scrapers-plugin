@@ -1,14 +1,21 @@
 ---
-title: "How to scrape WooCommerce store products and prices"
-description: "Scrape products, prices, SKUs, stock and variations from WooCommerce stores through the public Store API. Track price and stock changes per run."
+title: "How to scrape products and stock from a WooCommerce store"
+description: "Export products, prices, SKUs, stock and variations of WooCommerce stores to CSV or JSON, or monitor price changes and products that sell out or come back."
 actor: https://apify.com/lavidarossi.bv/woocommerce-products-scraper
 ---
 
-# How to scrape WooCommerce store products and prices
+# How to scrape products and stock from a WooCommerce store
 
-A WooCommerce products scraper and price monitor for any WooCommerce store. Give it store domains and get one row per product with name, SKU, price, regular price, on sale flag, currency, stock, categories, tags, attributes, images and ratings, read from each store's public WooCommerce Store API (100 products per request, no browser). Turn on variations to get the price, SKU and stock of every size or colour. With Track changes on, a run returns only what changed since the run before: new products, removed products, price changes and products that went out of stock or came back.
+This WooCommerce scraper reads the public Store API of a shop and gives you one row per product: name, SKU, price, regular price, sale flag, currency, stock, categories, tags, attributes, images and rating. Turn on variations for the price, SKU and stock of every size or colour. With Track changes on it works as a WooCommerce stock monitor and price monitor: a scheduled run returns only new products, removed products, price changes, and products that sold out or came back. Give it store domains; a shop without the public Store API is skipped with the reason and costs nothing. Plain HTTP requests, no browser.
 
-Tool: [WooCommerce Products Scraper: Price & Stock Monitor](https://apify.com/lavidarossi.bv/woocommerce-products-scraper) on Apify. Price: $1.20 per 1,000 product rows; extras: change detected $0.30 per 1,000. No subscription.
+Tool: [WooCommerce Scraper & Stock Monitor: Products, Prices, Sales](https://apify.com/lavidarossi.bv/woocommerce-products-scraper) on Apify. Price: $1.20 per 1,000 product rows; extras: change detected $0.30 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Export products from a WooCommerce store to CSV or Excel](https://apify.com/lavidarossi.bv/woocommerce-products-scraper/examples/export-woocommerce-products): Reads the public product feed of a WooCommerce store and returns name, SKU, price, sale price, stock status, categories and images. The example exports 20 products from the WordPress swag store.
+- [Check which sizes a WooCommerce store has in stock](https://apify.com/lavidarossi.bv/woocommerce-products-scraper/examples/woocommerce-sizes-in-stock): Searches a WooCommerce store for a product word and returns every matching product with its variations: size or colour, SKU, price and in stock or not. The example checks shirts.
 
 ## Sample data
 

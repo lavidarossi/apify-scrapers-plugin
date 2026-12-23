@@ -1,23 +1,33 @@
 ---
-title: "How to scrape Apple Podcasts shows, episodes and RSS feeds"
-description: "Podcast scraper for Apple Podcasts and RSS feeds: search by keyword and country or give show IDs or feed URLs. Export shows, podcast episodes, durations, release cadence and new episodes."
+title: "How to monitor podcasts and get their new episodes"
+description: "Search Apple Podcasts by keyword and country, see which shows are still active and get new podcast episodes with audio links from their RSS feeds."
 actor: https://apify.com/lavidarossi.bv/podcast-directory-scraper
 ---
 
-# How to scrape Apple Podcasts shows, episodes and RSS feeds
+# How to monitor podcasts and get their new episodes
 
-A podcast scraper for Apple Podcasts shows, podcast episodes and RSS feeds. A podcast scraper for show research, guest booking lists, ad sales and new-episode alerts. Give it keywords to search the Apple Podcasts directory per country, Apple Podcasts show IDs or links, or RSS feed URLs. You get one row per show (genre, episode count, latest episode, average days between episodes, active or not) and one row per episode (title, date, duration, audio link). It reads Apple's public iTunes Search and Lookup API and, if you want, each show's own RSS feed. It does not log in, and it does not save the publisher, author or owner name or the owner's email address.
+This podcast monitor finds shows and tells you what is new. Search the Apple Podcasts directory by keyword and country, or give show IDs, show links or RSS feed URLs. You get one row per show (genre, episode count, latest episode, average days between episodes, and whether it is active, late or inactive) and one row per episode (title, date, duration, audio link). Put it on a schedule with Only new episodes on and each run saves only the episodes that came out since the last one. Use it for guest pitching lists, podcast ad research or as the source of a transcript pipeline. It reads Apple's public search and each show's own RSS feed, without a login. Names and e-mail addresses of publishers and hosts are not saved.
 
-Tool: [Apple Podcasts Scraper: Podcast Episodes & Podcast RSS Feeds](https://apify.com/lavidarossi.bv/podcast-directory-scraper) on Apify. Price: $0.50 per 1,000 rows; extras: show details $1.00 per 1,000. No subscription.
+Tool: [Podcast Monitor & Podcast Finder: Apple Podcasts, RSS Feeds](https://apify.com/lavidarossi.bv/podcast-directory-scraper) on Apify. Price: $0.50 per 1,000 rows; extras: show details $1.00 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Find true crime podcasts with recent episodes](https://apify.com/lavidarossi.bv/podcast-directory-scraper/examples/true-crime-podcasts): Searches Apple Podcasts for true crime shows in the US and returns genre, number of episodes, feed link, how often they publish and the three newest episodes per show. Useful for guest and sponsor research.
+- [Get new episodes of a podcast automatically](https://apify.com/lavidarossi.bv/podcast-directory-scraper/examples/new-podcast-episodes): Follows a podcast and returns only the episodes you have not seen before, with title, date, length and audio link. The example follows The Daily. Add a schedule and you have a podcast monitor.
+- [Find business podcasts to be a guest on](https://apify.com/lavidarossi.bv/podcast-directory-scraper/examples/business-podcasts-for-guests): Searches Apple Podcasts for shows about startup founders in the Business genre and returns how often they publish, the date of the latest episode and the show link, so you can skip shows that stopped.
+- [Turn a podcast RSS feed into a table](https://apify.com/lavidarossi.bv/podcast-directory-scraper/examples/podcast-rss-feed-to-table): Paste a podcast RSS link and get every episode as a row with title, date, length, season, episode number and audio link. The example reads the feed of Planet Money.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `type` | `showId` | `country` | `title` | `appleUrl` | `feedUrl` |
-| --- | --- | --- | --- | --- | --- |
-| show | 1322200189 | US | Crime Junkie | https://podcasts.apple.com/us/podcast/crime-junkie/id1322200... | https://feeds.simplecast.com/qm_9xx0g |
-| episode | 1322200189 | US | MISSING: Rosa “Rosita” Camacho | https://podcasts.apple.com/us/podcast/missing-rosa-rosita-ca... | https://feeds.simplecast.com/qm_9xx0g |
+| Row type | Country | Title | Show | Genre | Episodes | Latest episode |
+| --- | --- | --- | --- | --- | --- | --- |
+| show | US | Crime Junkie |  | True Crime | 539 | 2026-12-07T08:00:00.000Z |
+| episode | US | MISSING: Rosa “Rosita” Camacho | Crime Junkie |  |  |  |
+| episode | US | S10 E6: Sebastién | Someone Knows Something |  |  |  |
 
 ## What each row contains
 
@@ -47,7 +57,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `episodeSource` | apple or feed: where the episodes and cadence of this show come from |
 | `language` | Language code from the RSS feed |
 | `showType` | episodic or serial, from the RSS feed |
-| `isComplete` | True when the feed says no more episodes will come |
+| `isComplete` | True when the feed says no more episodes will come, false when it does not; empty when the feed was not read |
 | `feedTruncated` | True when the feed was larger than 25 MB and only the first part was read |
 | `feedNote` | Why the RSS feed of an Apple show was not used (for example: robots.txt disallows it) |
 | `episodeId` | Apple Podcasts episode ID |
@@ -73,7 +83,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~podcast-directory-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"searchTerms": ["true crime"], "countries": ["US"], "maxShowsPerSearch": 5, "episodesPerShow": 3, "readRssFeeds": false, "includeDescriptions": false, "onlyNewEpisodes": false, "memoryName": "default", "includeShowRows": true, "maxResults": 50, "proxyConfiguration": {"useApifyProxy": false}}'
+  -d '{"searchTerms":["true crime"],"countries":["US"],"maxShowsPerSearch":5,"episodesPerShow":3,"maxResults":50}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/podcast-directory-scraper` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--podcast-directory-scraper`.
@@ -90,15 +100,7 @@ Input used above:
   ],
   "maxShowsPerSearch": 5,
   "episodesPerShow": 3,
-  "readRssFeeds": false,
-  "includeDescriptions": false,
-  "onlyNewEpisodes": false,
-  "memoryName": "default",
-  "includeShowRows": true,
-  "maxResults": 50,
-  "proxyConfiguration": {
-    "useApifyProxy": false
-  }
+  "maxResults": 50
 }
 ```
 

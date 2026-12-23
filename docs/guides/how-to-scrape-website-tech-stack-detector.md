@@ -1,14 +1,22 @@
 ---
-title: "How to scrape the tech stack of websites"
-description: "Bulk tech stack lookup for websites: CMS, Shopify or WooCommerce, framework, analytics, ad pixels, CDN and hosting, with versions and evidence per domain."
+title: "How to get technographics data for a list of websites"
+description: "Find the CMS, Shopify or WooCommerce, analytics, ad pixels, CDN and hosting behind a list of websites. Technographic data per domain, as CSV or JSON."
 actor: https://apify.com/lavidarossi.bv/website-tech-stack-detector
 ---
 
-# How to scrape the tech stack of websites
+# How to get technographics data for a list of websites
 
-This Actor opens the homepage of each website you give it, the way a browser does, and reads the HTML and response headers for known fingerprints: CMS (WordPress, Wix, Squarespace, Webflow), shop platform (Shopify, WooCommerce, Magento), JavaScript framework (Next.js, Nuxt, React), analytics and ad pixels (Google Analytics, Tag Manager, Meta Pixel, TikTok Pixel), CDN and hosting (Cloudflare, CloudFront, Vercel, Netlify). One row per website, with each technology, its category, a version when the page shows one, and where it was found.
+Technographics data tells you which tools a company's website runs on. Give this Actor a list of domains and it opens each homepage once, reads the HTML and response headers, and returns the tech stack: CMS (WordPress, Wix, Squarespace, Webflow), shop platform (Shopify, WooCommerce, Magento), JavaScript framework (Next.js, Nuxt, React), analytics and ad pixels (Google Analytics, Tag Manager, Meta Pixel, TikTok Pixel), CDN and hosting (Cloudflare, CloudFront, Vercel, Netlify). One row per website, with each technology, its category, the version when the page shows one, and the evidence. Use it to find Shopify stores in a lead list, to group prospects by CMS, or to follow changes every week. About 70 technologies, plain HTTP requests, no browser.
 
-Tool: [Tech Stack Detector: Website Technology Lookup in Bulk](https://apify.com/lavidarossi.bv/website-tech-stack-detector) on Apify. Price: $1.50 per 1,000 website rows. No subscription.
+Tool: [Technographics Data: Website Tech Stack Detector in Bulk](https://apify.com/lavidarossi.bv/website-tech-stack-detector) on Apify. Price: $1.50 per 1,000 website rows. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Find out what tech stack a website uses](https://apify.com/lavidarossi.bv/website-tech-stack-detector/examples/squarespace-tech-stack): Detects the CMS, shop software, framework, analytics, ad tags, CDN and hosting of a website from its public page. The example checks squarespace.com and python.org.
+- [Check which websites in a list run on Shopify](https://apify.com/lavidarossi.bv/website-tech-stack-detector/examples/is-it-a-shopify-store): Give a list of shops and see which ones run on Shopify and which use something else, together with their analytics and ad tags. The example checks three shops and one other site.
+- [Check if a website is made with WordPress](https://apify.com/lavidarossi.bv/website-tech-stack-detector/examples/wordpress-or-something-else): Shows per website whether it runs on WordPress or another CMS, and which hosting and analytics it uses. The example checks TechCrunch, WordPress.org, Squarespace and Node.js.
 
 ## Sample data
 
@@ -16,8 +24,8 @@ Example rows from the Actor's output, trimmed to the main columns:
 
 | Domain | CMS | Shop platform | Framework | CDN | Hosting | Analytics |
 | --- | --- | --- | --- | --- | --- | --- |
-| techcrunch.com | WordPress |  |  | Cloudflare | WordPress VIP | ["Google Tag Manager"] |
-| www.gymshark.com | Contentful | Shopify | Next.js | Amazon CloudFront |  | [] |
+| colourpop.com |  | Shopify |  | Cloudflare |  | ["Google Tag Manager","Microsoft Clarity"] |
+| www.squarespace.com | Squarespace |  |  |  |  | ["Google Tag Manager"] |
 
 ## What each row contains
 
@@ -47,7 +55,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~website-tech-stack-detector/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"urls":["dtb-web.com","www.squarespace.com"],"proxyConfiguration":{"useApifyProxy":false},"maxResults":10}'
+  -d '{"urls":["colourpop.com","www.squarespace.com"],"proxyConfiguration":{"useApifyProxy":false},"maxResults":10}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/website-tech-stack-detector` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--website-tech-stack-detector`.
@@ -57,7 +65,7 @@ Input used above:
 ```json
 {
   "urls": [
-    "dtb-web.com",
+    "colourpop.com",
     "www.squarespace.com"
   ],
   "proxyConfiguration": {

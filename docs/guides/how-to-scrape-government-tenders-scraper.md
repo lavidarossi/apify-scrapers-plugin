@@ -1,30 +1,40 @@
 ---
-title: "How to scrape government tenders from UK Find a Tender and EU TED"
-description: "Government tenders and public procurement scraper for UK Contracts Finder and EU TED: buyer, CPV, value and deadline. Filter by keyword, CPV, country and value; get only new tenders and RFPs."
+title: "How to monitor public tenders in the UK and EU, and US awards"
+description: "Get new public tenders from UK Contracts Finder and EU TED by keyword, CPV code, country and value, plus US federal contract awards from USAspending."
 actor: https://apify.com/lavidarossi.bv/government-tenders-scraper
 ---
 
-# How to scrape government tenders from UK Find a Tender and EU TED
+# How to monitor public tenders in the UK and EU, and US awards
 
-A government tenders scraper for public procurement notices and RFPs from the UK and the EU. Government tenders scraper for public procurement leads. It reads the two official open feeds: UK Contracts Finder (the OCDS search API) and the EU's Tenders Electronic Daily (TED Search API v3), and saves one row per notice with the same columns for both: title, buyer organisation, buyer country, CPV codes, estimated value and currency, tender deadline, procedure, contract type and the link to the official notice. Choose open tenders, contract awards or planned procurements, filter by keyword, CPV code, buyer country, minimum value and open deadline, and on a schedule keep only notices not saved by an earlier run. No login, no API key, no browser.
+This tender monitor gives you new public tenders and RFPs from two official feeds, UK Contracts Finder and the EU's Tenders Electronic Daily (TED), as rows with the same columns: title, buyer, buyer country, CPV codes, estimated value and currency, deadline, procedure, contract type and the link to the official notice. Filter by keyword, CPV code, country, minimum value and open deadline, and pick tenders, contract awards or planned procurements. Put it on a schedule with Only new notices on and each run saves only what earlier runs did not. Set Source to US federal contract awards to see who won US government contracts on USAspending.gov, in the same columns. No login, no API key.
 
-Tool: [Government Tenders: UK Contracts Finder & EU TED Tenders](https://apify.com/lavidarossi.bv/government-tenders-scraper) on Apify. Price: $1.50 per 1,000 tender notice rows. No subscription.
+Tool: [Tender Monitor: UK Contracts Finder, EU TED & USAspending](https://apify.com/lavidarossi.bv/government-tenders-scraper) on Apify. Price: $1.50 per 1,000 tender notice rows. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [See public tenders published this week in the UK and EU](https://apify.com/lavidarossi.bv/government-tenders-scraper/examples/new-tenders-this-week): Lists public tenders from the last 7 days on UK Contracts Finder and EU TED with buyer, value, deadline, CPV codes and a link to the notice. Set a minimum value to keep only bids worth your time.
+- [Find open IT tenders in the UK and the EU](https://apify.com/lavidarossi.bv/government-tenders-scraper/examples/open-it-tenders-uk-eu): Returns IT service tenders (CPV code 72) from the last 14 days that are still open, from UK Contracts Finder and EU TED, with buyer, value and deadline in one list.
+- [See who won UK government contracts](https://apify.com/lavidarossi.bv/government-tenders-scraper/examples/uk-contract-awards): Lists contract awards from UK Contracts Finder of the last 14 days with the winning supplier, the buyer, the value and the date. Useful to follow competitors and find partners.
+- [List US federal contracts won by a company](https://apify.com/lavidarossi.bv/government-tenders-scraper/examples/us-federal-contracts-by-company): Type a company name and get its US federal contracts from USAspending with agency, amount, start and end date and NAICS code. The example lists contracts of Leidos.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `source` | `noticeId` | `noticeType` | `noticeTypeDetail` | `title` | `buyerName` |
-| --- | --- | --- | --- | --- | --- |
-| eu-ted | 860744-2026 | tender | cn-standard | Italy - Accident and health insurance services - GARA EUROPE... | Provincia di Alessandria |
-| eu-ted | 860741-2026 | tender | cn-standard | France - Insurance consultancy services - Marché d'assurance... | Société Aéroportuaire Guadeloupe Pôle Caraibes (SAGPC) |
+| Title | Buyer | Country | Value | Currency | Deadline | Type |
+| --- | --- | --- | --- | --- | --- | --- |
+| Seasonal Beds and Planting Contract | Seaford Town Council | GBR | 70000 | GBP | 2027-01-15T23:59:00Z | tender |
+| Lithuania – Structural engineering consultancy services – VP-3485 B... | Akcinė bendrovė Turto bankas (PV) | LTU | 91200 | EUR | 2027-01-11 | tender |
+| Greece – Advertising and marketing services – Η ΑΡΙΘΜ. 14825/08-12-... | ΔΗΜΟΣ ΣΚΙΑΘΟΥ | GRC | 806451.61 | EUR | 2027-01-11 | tender |
 
 ## What each row contains
 
 | Field | What it is |
 | --- | --- |
-| `source` | uk-contracts-finder or eu-ted |
-| `noticeId` | UK: the OCDS ocid of the procurement. EU: the TED publication number (such as 857148-2026) |
+| `source` | uk-contracts-finder, eu-ted or us-usaspending |
+| `noticeId` | UK: the OCDS ocid of the procurement. EU: the TED publication number (such as 857148-2026). US: the USAspending award key |
 | `noticeType` | tender, award or planning |
 | `noticeTypeDetail` | As the source names it. UK: the OCDS release tag (such as tender, tenderUpdate, awardUpdate). EU: the TED notice type (such as cn-standard, can-standard, pin-only) |
 | `title` | Notice title. EU: TED's English title, which starts with the country and the main CPV name, else the first language given |
@@ -50,6 +60,11 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `url` | Official notice page on Contracts Finder or TED |
 | `isNew` | True on rows of an only-new run, null when not tracked |
 | `scrapedAt` | When the row was read (ISO 8601) |
+| `awardId` | US awards only. Contract award ID (PIID) as USAspending shows it, for example 36C10B21N10070021 |
+| `recipientUei` | US awards only. Recipient's Unique Entity ID from SAM.gov (12 characters) |
+| `naicsCode` | US awards only. NAICS industry code, for example 541512 |
+| `naicsDescription` | US awards only. NAICS title, for example COMPUTER SYSTEMS DESIGN SERVICES |
+| `totalOutlays` | US awards only. Total outlays (payments) reported for the award, in US dollars; can be negative after corrections |
 
 ## Run it in three ways
 
@@ -60,7 +75,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~government-tenders-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"source": "both", "noticeType": "tender", "keywords": ["software"], "cpvCodes": ["72000000", "48000000"], "countries": ["DE", "NL", "GB"], "publishedWithinDays": 7, "publishedSince": "2026-12-01", "minValue": 0, "openOnly": false, "onlyNew": false, "includeDescription": true, "maxResultsPerSource": 10, "maxResults": 20}'
+  -d '{"source":"both","noticeType":"tender","publishedWithinDays":7,"maxResultsPerSource":10,"maxResults":20}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/government-tenders-scraper` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--government-tenders-scraper`.
@@ -71,24 +86,7 @@ Input used above:
 {
   "source": "both",
   "noticeType": "tender",
-  "keywords": [
-    "software"
-  ],
-  "cpvCodes": [
-    "72000000",
-    "48000000"
-  ],
-  "countries": [
-    "DE",
-    "NL",
-    "GB"
-  ],
   "publishedWithinDays": 7,
-  "publishedSince": "2026-12-01",
-  "minValue": 0,
-  "openOnly": false,
-  "onlyNew": false,
-  "includeDescription": true,
   "maxResultsPerSource": 10,
   "maxResults": 20
 }
@@ -111,3 +109,4 @@ Input used above:
 - Study contract awards: which organisations win which public contracts, and for how much (UK values).
 - Feed a bid pipeline, CRM or alert channel with tender notices and their official links.
 - See planned procurements early, before the tender opens (UK future opportunities, EU prior information notices).
+- Track US federal contractors: which contracts a company won in a period, or every new award in one NAICS code.

@@ -1,14 +1,21 @@
 ---
-title: "How to scrape websites as markdown for LLMs"
-description: "Website to markdown: crawl a website and turn every page into clean markdown for LLM and RAG. Sitemap-first, robots.txt respected, token estimate."
+title: "How to crawl docs and websites to Markdown for RAG"
+description: "Crawl a documentation site or website and get clean Markdown per page for RAG, LLMs and AI agents, with token estimates. Save only the pages that changed."
 actor: https://apify.com/lavidarossi.bv/website-to-markdown-tool
 ---
 
-# How to scrape websites as markdown for LLMs
+# How to crawl docs and websites to Markdown for RAG
 
-A website content crawler that converts HTML to markdown for LLM and RAG pipelines. Give it one or more start URLs; it reads each site's robots.txt and sitemap, crawls the pages under the start URL's folder, strips navigation, site headers, footers, sidebars, scripts and forms, and saves the main content of every page as markdown in one flat JSON row: URL, title, meta description, language, markdown, headings, links, word count, a token estimate and a content hash. Turn on changed pages only for scheduled re-crawls: the run then saves and charges only pages that are new or whose text changed since the run before. Plain HTTP requests, no browser.
+A docs crawler for RAG and LLM projects: give it the start URL of a documentation site, help center, knowledge base or any website, and it saves every page as clean Markdown. It reads robots.txt and the sitemap, crawls the pages under the start folder, keeps the main content (headings, lists, tables, code blocks with their language) and drops navigation, footers, sidebars and scripts. Each row has the URL, title, meta description, Markdown, headings, links, word count, a token estimate and a content hash. Turn on Changed pages only and a scheduled run saves and charges only the pages that are new or whose text changed, so you re-embed only what you need. Plain HTTP requests: pages that need JavaScript to show their text are skipped.
 
-Tool: [Website to Markdown: Website Content Crawler for LLM & RAG](https://apify.com/lavidarossi.bv/website-to-markdown-tool) on Apify. Price: $1.50 per 1,000 page crawled rows. No subscription.
+Tool: [Docs Crawler for RAG: Website & Documentation to Markdown](https://apify.com/lavidarossi.bv/website-to-markdown-tool) on Apify. Price: $1.50 per 1,000 page crawled rows. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Turn a documentation site into Markdown for RAG](https://apify.com/lavidarossi.bv/website-to-markdown-tool/examples/documentation-to-markdown-for-rag): Crawls a documentation section and returns clean Markdown per page with title, headings, word count and a token estimate, ready for a vector database. The example reads five pages of the Python docs.
+- [Convert one web page to Markdown for ChatGPT](https://apify.com/lavidarossi.bv/website-to-markdown-tool/examples/web-page-to-markdown-for-chatgpt): Give one link and get the page as clean Markdown with headings, tables and links kept, without menus and scripts. Paste it into ChatGPT or Claude, or fetch it through the API.
 
 ## Sample data
 

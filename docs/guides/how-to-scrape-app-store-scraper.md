@@ -1,23 +1,33 @@
 ---
-title: "How to scrape Apple App Store apps, reviews and keyword rank"
-description: "App Store scraper for iOS app reviews and app store optimization (ASO): export Apple App Store app details, ratings and reviews, and check search rank per keyword and country. No reviewer names."
+title: "How to export iPhone reviews from the App Store by country"
+description: "Export iPhone and iPad app reviews, ratings and app details from the App Store for any country, and check where an app ranks for a search term. No login."
 actor: https://apify.com/lavidarossi.bv/app-store-scraper
 ---
 
-# How to scrape Apple App Store apps, reviews and keyword rank
+# How to export iPhone reviews from the App Store by country
 
-An App Store scraper for iOS app reviews, app details and app store optimization (ASO) keyword rank. An App Store Scraper for app research and app store optimisation (ASO). Give it numeric app IDs or App Store links to get app details, ratings and reviews per country. Give it search terms to get search results, and the position of the apps you track. It reads Apple's public iTunes Lookup API, Search API and customer review feed without a login or an API key. Reviewer names and profile links are never saved.
+Export iPhone reviews and iOS reviews of any app from the App Store. Give app IDs or App Store links and pick countries: each review is a row with stars, title, text, date, app version and helpful votes, newest or most helpful first. You also get one row per app and country with the rating, ratings count, price, version, release notes, size, languages and screenshots. Give search terms to get the search results, and the position of the apps you track, for app store optimization (ASO). It reads Apple's public lookup, search and review feeds, without a login or an API key. Apple gives at most 500 recent reviews per app and country. Reviewer names are never saved.
 
-Tool: [ASO Keyword Rank Tracker & App Store Scraper: iOS Reviews](https://apify.com/lavidarossi.bv/app-store-scraper) on Apify. Price: $0.20 per 1,000 rows; extras: app details $1.80, keyword rank $1.80 per 1,000. No subscription.
+Tool: [iPhone Reviews Scraper: iOS App Store Reviews by Country](https://apify.com/lavidarossi.bv/app-store-scraper) on Apify. Price: $0.20 per 1,000 rows; extras: app details $1.80, keyword rank $1.80 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Compare the top meditation apps on the US App Store](https://apify.com/lavidarossi.bv/app-store-scraper/examples/meditation-apps-us): Searches the US App Store for meditation and returns the first 10 apps with rating, number of ratings and price, the position of Headspace for that search and its newest reviews.
+- [Export App Store reviews of an app to CSV](https://apify.com/lavidarossi.bv/app-store-scraper/examples/export-app-store-reviews): Downloads the newest written reviews of an iPhone app in one country with stars, title, text, app version and date. The example exports 50 US reviews of Spotify.
+- [Check the App Store rank of an app for your keywords](https://apify.com/lavidarossi.bv/app-store-scraper/examples/app-store-keyword-rank): Looks up the position of your app and a competitor for a list of search terms in one or more countries. The example checks Headspace and Calm for two terms in the US and the UK.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `type` | `appId` | `country` | `title` | `url` | `bundleId` |
-| --- | --- | --- | --- | --- | --- |
-| app | 324684580 | US | Spotify: Music and Podcasts | https://apps.apple.com/us/app/id324684580 | com.spotify.client |
-| review | 324684580 | US |  | https://apps.apple.com/us/app/id324684580 |  |
+| Row type | Country | App ID | Title | Rating | Ratings | Position |
+| --- | --- | --- | --- | --- | --- | --- |
+| app | US | 324684580 | Spotify: Music and Podcasts | 4.76762 | 43508860 |  |
+| rank | US | 493145008 | Headspace: Sleep & Meditation |  |  | 2 |
+| searchResult | US | 337472899 | Insight Timer: Meditate, Sleep | 4.89518 | 450256 | 1 |
+| review | US | 324684580 |  |  |  |  |
 
 ## What each row contains
 
@@ -76,7 +86,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~app-store-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"appIds": ["324684580"], "searchTerms": ["meditation"], "trackApps": ["493145008"], "countries": ["US"], "reviewsPerApp": 5, "maxSearchResults": 10, "maxResults": 100, "proxyConfiguration": {"useApifyProxy": false}}'
+  -d '{"appIds":["324684580"],"searchTerms":["meditation"],"trackApps":["493145008"],"countries":["US"],"reviewsPerApp":5,"maxSearchResults":10,"maxResults":100}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/app-store-scraper` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--app-store-scraper`.
@@ -99,10 +109,7 @@ Input used above:
   ],
   "reviewsPerApp": 5,
   "maxSearchResults": 10,
-  "maxResults": 100,
-  "proxyConfiguration": {
-    "useApifyProxy": false
-  }
+  "maxResults": 100
 }
 ```
 

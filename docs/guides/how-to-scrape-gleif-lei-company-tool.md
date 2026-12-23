@@ -1,14 +1,23 @@
 ---
-title: "How to scrape LEI records from the GLEIF index"
-description: "GLEIF LEI lookup by company name, LEI or ISIN: legal name, addresses, registry ID, status, parent companies, subsidiaries and ISINs."
+title: "How to look up a company hierarchy with GLEIF data"
+description: "Look up the parent company, subsidiaries, LEI and ISINs of a list of companies in the GLEIF register, or check EU VAT numbers on VIES. One row per company."
 actor: https://apify.com/lavidarossi.bv/gleif-lei-company-tool
 ---
 
-# How to scrape LEI records from the GLEIF index
+# How to look up a company hierarchy with GLEIF data
 
-LEI lookup for KYC, onboarding and supply-chain checks. Give company names, LEI codes or ISINs in one list and get one flat row per Legal Entity Identifier from the official GLEIF index: legal name, other names, legal and headquarters address, jurisdiction, legal form, company registry number, entity and registration status, renewal date, BIC codes, the direct and the top (GLEIF: ultimate-parent) company, and on request the subsidiaries and the ISINs of each entity. The Actor reads the public GLEIF API (CC0 open data). It needs no login or API key.
+Company hierarchy lookup for KYC, onboarding and supplier checks. Give company names, LEI codes or ISINs and get the direct parent company, the top parent company and, on request, all subsidiaries. The data comes from GLEIF, the official register of Legal Entity Identifiers, so it covers the 3.5 million companies and other entities that have an LEI, not every company in the world. Each row also has the legal name, other names, legal and headquarters address, jurisdiction, legal form, registry number, LEI status, renewal date and BIC codes. Ask for ISINs to list the securities of a company, or turn an ISIN into its issuer. A second lookup checks a list of EU VAT numbers on the official VIES service. No login, no API key.
 
-Tool: [GLEIF LEI Lookup: Legal Entity Identifier, Parent & ISIN](https://apify.com/lavidarossi.bv/gleif-lei-company-tool) on Apify. Price: $1.50 per 1,000 lei record rows; extras: parent lookup $2.00 per 1,000. No subscription.
+Tool: [Company Hierarchy Lookup: Parent Company, Subsidiaries, LEI](https://apify.com/lavidarossi.bv/gleif-lei-company-tool) on Apify. Price: $1.50 per 1,000 LEI record rows; extras: parent lookup $2.00 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Find the parent company of a business](https://apify.com/lavidarossi.bv/gleif-lei-company-tool/examples/find-the-parent-company): Type company names and get the direct parent, the top parent and their countries from the public LEI register of GLEIF. The example looks up Audi, SEAT and LinkedIn Ireland.
+- [List the subsidiaries of a company](https://apify.com/lavidarossi.bv/gleif-lei-company-tool/examples/list-company-subsidiaries): Start from one LEI and get every direct subsidiary in the public GLEIF register with legal name, country and status. The example lists the direct subsidiaries of Apple Inc.
+- [Convert ISIN codes to LEI and company name](https://apify.com/lavidarossi.bv/gleif-lei-company-tool/examples/isin-to-lei-lookup): Paste ISIN codes and get the LEI, legal name, country and registration status of the issuer. The example converts the ISINs of Apple, Microsoft and SAP.
+- [Check a list of EU VAT numbers in one run](https://apify.com/lavidarossi.bv/gleif-lei-company-tool/examples/check-eu-vat-numbers): Checks EU VAT numbers against VIES, the official service of the European Commission, and returns valid or invalid with company name and address when the country publishes them.
 
 ## Sample data
 
@@ -26,7 +35,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 | --- | --- |
 | `query` | The name, LEI or ISIN you gave (for subsidiary rows: the input that found the parent) |
 | `matchedBy` | lei, isin or name: how the input was read |
-| `rowType` | match (an entity your input found), direct-subsidiary or group-subsidiary |
+| `rowType` | match (an entity your input found), direct-subsidiary, group-subsidiary or vat-check |
 | `subsidiaryOf` | On subsidiary rows: LEI of the entity your input found. Null on match rows |
 | `exactNameMatch` | Name inputs: true when the legal name equals your input, ignoring case, punctuation and spacing. Null for LEI and ISIN inputs and subsidiaries |
 | `lei` | Legal Entity Identifier (20 characters, ISO 17442) |
@@ -34,7 +43,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `otherNames` | Previous legal names, trading names and other spellings GLEIF lists (empty when none) |
 | `entityStatus` | ACTIVE or INACTIVE (the legal entity itself) |
 | `entityCategory` | GENERAL, BRANCH, FUND, RESIDENT_GOVERNMENT_ENTITY or INTERNATIONAL_ORGANIZATION |
-| `legalForm` | ISO 20275 entity legal form code (ELF, for example H1UM), or the legal form as text when there is no code |
+| `legalForm` | ISO 20275 entity legal form code (ELF, for example H1UM), or the legal form as text when there is no code. VAT check: the legal-form word found in the name (SA, LIMITED) |
 | `jurisdiction` | Country or subdivision code of the legal jurisdiction, for example US-CA or DE |
 | `registeredAs` | The entity's number in its business register |
 | `registeredAtId` | GLEIF registration authority code of that register (RA list), for example RA000598 |
@@ -66,6 +75,17 @@ Example rows from the Actor's output, trimmed to the main columns:
 | `recordUrl` | The record in the GLEIF API |
 | `gleifDataDate` | Publication time of the GLEIF data set the row was read from |
 | `scrapedAt` | When the row was read (ISO 8601) |
+| `input` | VAT check only. The line from your list, as you gave it |
+| `vatNumber` | VAT check only. The number as checked: country code plus number, without spaces or dots (BE0202239951) |
+| `countryCode` | VAT check only. VIES country code (EL for Greece, XI for Northern Ireland). Null when no country could be read |
+| `status` | VAT check only. valid, invalid (well-formed but not registered or not active for intra-EU trade), or invalid_format (not checked with VIES; free row) |
+| `isValid` | VAT check only. VIES answer: true or false. Null for invalid_format rows, which were not sent to VIES |
+| `companyName` | VAT check only. Registered name from the member state, only when detailsStatus is published |
+| `companyAddress` | VAT check only. Registered address, lines joined with ", ", only when detailsStatus is published |
+| `detailsStatus` | VAT check only. published (name and address kept), withheld (no legal-form word in the name, so it may be a person: left out), not_shared (the member state gave no name or address). Null for invalid and invalid_format rows |
+| `formatProblem` | VAT check only. Why the number is malformed, on invalid_format rows. Null otherwise |
+| `requestDate` | VAT check only. Date and time VIES gave for the check (ISO 8601, UTC). Null on invalid_format rows |
+| `sourceUrl` | VAT check only. The VIES REST request for this number. Null on invalid_format rows |
 
 ## Run it in three ways
 
@@ -111,3 +131,4 @@ Input used above:
 - Map a corporate group: list every entity with an LEI below a parent company.
 - Match securities to issuers: turn ISINs into issuer LEIs, names and countries, or list the ISINs of an issuer.
 - Give an AI agent a strict, keyless LEI lookup tool.
+- Check the EU VAT numbers of new customers before you send an invoice with reverse charge.

@@ -1,22 +1,31 @@
 ---
-title: "How to run a bulk on-page SEO audit"
-description: "SEO audit and on-page SEO checker for page URLs in bulk: title, meta tags, headings, schema, Open Graph, AI crawler rules in robots.txt, sitemap, llms.txt and a 0-100 score with changes since the last run."
+title: "How to check meta tags, schema markup and robots.txt in bulk"
+description: "Check title tags, meta descriptions, canonicals, schema markup, Open Graph, robots.txt and AI crawler access for a list of URLs. 25 checks per page."
 actor: https://apify.com/lavidarossi.bv/seo-audit-tool
 ---
 
-# How to run a bulk on-page SEO audit
+# How to check meta tags, schema markup and robots.txt in bulk
 
-An SEO audit tool and on-page SEO checker for page URLs in bulk. SEO audit tool for a list of URLs. You give the pages; the Actor reads robots.txt, the sitemap and llms.txt of each host, follows each page's redirects one hop at a time (headers only), downloads the final HTML once, and runs 25 on-page and technical checks: title and meta description (present, length), one h1, canonical, noindex, language, viewport, word count, image alt text, JSON-LD schema (types and invalid blocks), Open Graph and Twitter tags, hreflang, HTTPS, redirect hops, HSTS, CSP and nosniff headers, robots.txt and sitemap presence, whether the page is listed in the sitemap, llms.txt, and whether ChatGPT, Claude and Perplexity search crawlers may read the page. Each page gets a 0-100 score with every check marked pass or fail. With change tracking on, each row also shows the score of the previous audit of the same URL, the score change, and which checks newly failed or were fixed.
+Meta tag checker and on-page SEO audit in bulk: paste page URLs and get one row per page with a 0-100 score and 25 checks, each marked pass or fail. It checks the title and meta description, canonical, h1, noindex, language, viewport, image alt text, schema markup (JSON-LD types and invalid blocks), Open Graph and Twitter tags, hreflang, redirects, security headers, robots.txt, the sitemap and llms.txt, and it tells you whether ChatGPT, Claude and Perplexity crawlers may read the page. With change tracking on, each row also shows the previous score and which checks newly failed or were fixed, so you can run it every week or before and after a relaunch. Plain HTTP requests, no browser.
 
-Tool: [SEO Checker & Bulk SEO Audit: Meta Tags, Schema Markup](https://apify.com/lavidarossi.bv/seo-audit-tool) on Apify. Price: $3.00 per 1,000 audited page rows; extras: change report $1.00 per 1,000. No subscription.
+Tool: [Meta Tag Checker & Bulk SEO Audit: Schema Markup, Robots.txt](https://apify.com/lavidarossi.bv/seo-audit-tool) on Apify. Price: $3.00 per 1,000 audited page rows; extras: change report $1.00 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [Run an SEO audit on one web page](https://apify.com/lavidarossi.bv/seo-audit-tool/examples/seo-check-python-org): Checks one page on title, meta description, headings, canonical link, Open Graph tags, structured data, image alt texts, robots.txt and sitemap, and returns a score with the failed checks. The example audits python.org.
+- [Check if ChatGPT and Claude may read a website](https://apify.com/lavidarossi.bv/seo-audit-tool/examples/chatgpt-claude-crawler-access): Reads robots.txt and tells you which AI crawlers a page blocks, such as GPTBot, ClaudeBot and PerplexityBot, and whether the site has an llms.txt file. The example compares bbc.com and python.org.
+- [Check the schema markup on a list of pages](https://apify.com/lavidarossi.bv/seo-audit-tool/examples/check-schema-markup): Shows which structured data types each page has, for example Organization, Product or FAQPage, and flags pages without any. The example compares a shop home page with the site of an SEO company.
 
 ## Sample data
 
 Example rows from the Actor's output, trimmed to the main columns:
 
-| `url` | `requestedUrl` | `score` | `scoreChange` | `title` | `wordCount` |
-| --- | --- | --- | --- | --- | --- |
-| https://www.python.org/ | https://www.python.org/ | 70 |  | Welcome to Python.org | 933 |
+| URL | Score | Score change | Failed checks | Title | Words | Indexable |
+| --- | --- | --- | --- | --- | --- | --- |
+| https://nodejs.org/en | 89 |  | ["structured-data","in-sitemap","csp"] | Node.js — Run JavaScript Everywhere | 375 | true |
+| https://www.python.org/ | 70 |  | ["title-length","meta-description-length","h1","canonical","twitter... | Welcome to Python.org | 925 | true |
 
 ## What each row contains
 
@@ -77,7 +86,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~seo-audit-tool/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"urls": ["https://dtb-web.com/", "https://www.python.org/"], "trackChanges": false, "respectRobotsTxt": true, "maxResults": 10, "proxyConfiguration": {"useApifyProxy": false}}'
+  -d '{"urls":["https://nodejs.org/en","https://www.python.org/"],"trackChanges":false,"maxResults":10}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/seo-audit-tool` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--seo-audit-tool`.
@@ -87,15 +96,11 @@ Input used above:
 ```json
 {
   "urls": [
-    "https://dtb-web.com/",
+    "https://nodejs.org/en",
     "https://www.python.org/"
   ],
   "trackChanges": false,
-  "respectRobotsTxt": true,
-  "maxResults": 10,
-  "proxyConfiguration": {
-    "useApifyProxy": false
-  }
+  "maxResults": 10
 }
 ```
 

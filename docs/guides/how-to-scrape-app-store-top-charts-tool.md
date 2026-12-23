@@ -1,14 +1,22 @@
 ---
-title: "How to scrape App Store top charts and rank changes by country"
-description: "App Store top charts per country: top free and top paid apps with rank, rating, price and version, plus rank changes since your last run."
+title: "How to monitor app rank in the App Store top charts"
+description: "Follow the App Store top charts per country: top free and top paid apps with rank, rating and price, and which apps entered, climbed, dropped or left."
 actor: https://apify.com/lavidarossi.bv/app-store-top-charts-tool
 ---
 
-# How to scrape App Store top charts and rank changes by country
+# How to monitor app rank in the App Store top charts
 
-App Store top charts for the countries you pick: the top free and top paid apps, up to 100 per chart, as flat rows with rank, app ID, name, developer and link. App details from Apple's lookup call add price, rating, ratings count, category, version, update date, size and bundle ID. Each run compares the chart with the list saved by the run before and marks every app as new, climbed, dropped, unchanged or left the chart, with the old rank and the number of places it moved. Turn on Only changed apps to get just the moves, for example as a daily alert. It reads Apple's public chart feed and iTunes Lookup API: no login, no API key.
+This app rank monitor follows the App Store top charts for the countries you pick: the top free and top paid apps, up to 100 per chart. Every run compares the chart with the list of the run before and marks each app as new, climbed, dropped, unchanged or left the chart, with the old rank and the number of places it moved. Turn on Only changed apps to get just the moves, for example as a daily alert. App details add price, rating, ratings count, category, version, update date, size and bundle ID. It reads Apple's public chart feed and lookup API, without a login or an API key. It follows the overall top charts, not the rank of an app for a search term.
 
-Tool: [App Store Top Charts: Rankings by Country & Rank Changes](https://apify.com/lavidarossi.bv/app-store-top-charts-tool) on Apify. Price: $0.20 per 1,000 chart entry rows; extras: app details $0.50, rank change $0.50 per 1,000. No subscription.
+Tool: [App Rank Monitor: App Store Top Charts & Rank Changes](https://apify.com/lavidarossi.bv/app-store-top-charts-tool) on Apify. Price: $0.20 per 1,000 chart entry rows; extras: app details $0.50, rank change $0.50 per 1,000. No subscription.
+
+## Ready-made examples
+
+Each link opens a filled-in example on Apify. Change the input and start it from there.
+
+- [See the top 25 free iPhone apps in the US today](https://apify.com/lavidarossi.bv/app-store-top-charts-tool/examples/top-free-iphone-apps-us): Returns the current top 25 free iPhone apps on the US App Store with developer, category, rating and number of ratings. Run it again and every row also shows how many places the app moved.
+- [Compare App Store top charts by country](https://apify.com/lavidarossi.bv/app-store-top-charts-tool/examples/app-store-top-charts-by-country): Puts the 10 most downloaded free iPhone apps of the US, the UK, Germany and Japan in one table, so you can see which apps lead everywhere and which only at home.
+- [Get the top paid iPhone apps with price and rating](https://apify.com/lavidarossi.bv/app-store-top-charts-tool/examples/top-paid-iphone-apps): Lists the 25 best selling paid iPhone apps in the US with price, developer, category, rating and number of ratings. Good for research into what people still pay for up front.
 
 ## Sample data
 
