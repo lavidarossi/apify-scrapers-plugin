@@ -57,7 +57,7 @@ Example rows from the Actor's output, trimmed to the main columns:
 ```bash
 curl -X POST "https://api.apify.com/v2/acts/lavidarossi.bv~google-flights-scraper/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"origin":"JFK","destination":"LAX","daysFromToday":30,"currency":"USD","language":"en"}'
+  -d '{"origin":"JFK","destination":"LAX","daysFromToday":30,"currency":"USD","language":"en","proxyConfiguration":{"useApifyProxy":true}}'
 ```
 
 **From an AI agent (MCP).** Add `https://mcp.apify.com?tools=lavidarossi.bv/google-flights-scraper` as a remote MCP server in Claude, Cursor or another MCP client. The agent gets the tool `lavidarossi-dot-bv--google-flights-scraper`.
@@ -70,7 +70,10 @@ Input used above:
   "destination": "LAX",
   "daysFromToday": 30,
   "currency": "USD",
-  "language": "en"
+  "language": "en",
+  "proxyConfiguration": {
+    "useApifyProxy": true
+  }
 }
 ```
 

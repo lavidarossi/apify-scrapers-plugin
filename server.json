@@ -3,7 +3,7 @@
   "name": "io.github.lavidarossi/apify-scrapers",
   "title": "Ads, e-commerce, SEO, app store and transcript scrapers (via Apify MCP)",
   "description": "Ads, e-commerce, SEO, app stores, jobs, tenders, PDFs, flights and transcripts as Apify MCP tools",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "websiteUrl": "https://apify.com/lavidarossi.bv",
   "remotes": [
     {

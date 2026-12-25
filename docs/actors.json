@@ -445,11 +445,11 @@
     "url": "https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper",
     "mainQuery": "tmall scraper",
     "mcpTool": "lavidarossi-dot-bv--taobao-tmall-product-scraper",
-    "description": "Tmall scraper and Taobao scraper: search products by keyword, category or shop and get title, price in CNY and USD, promo label, images, shop and ships-from city. Best sellers or cheapest first. No Taobao account and no cookies needed.",
+    "description": "Tmall scraper and Taobao scraper: get the products of a category or shop with title, price in CNY and USD, promo label, images, shop and ships-from city. Best sellers or cheapest first. No Taobao account and no cookies needed.",
     "price": "$1.80 per 1,000 product rows; extras: product detail $1.50 per 1,000",
     "examples": [
       {
-        "title": "Find best selling Taobao and Tmall products by keyword",
+        "title": "Find best selling Taobao and Tmall products by category",
         "url": "https://apify.com/lavidarossi.bv/taobao-tmall-product-scraper/examples/taobao-best-sellers-search"
       }
     ],
@@ -461,7 +461,7 @@
     "url": "https://apify.com/lavidarossi.bv/tiktok-shop-scraper",
     "mainQuery": "winning product finder",
     "mcpTool": "lavidarossi-dot-bv--tiktok-shop-scraper",
-    "description": "Winning product finder for TikTok Shop: on a schedule it shows how many units each product sells per day. Paste product, store or category links or keywords, for the US, UK, Thailand, Vietnam, Malaysia, the Philippines or Singapore. With price, stock and rating.",
+    "description": "Winning product finder for TikTok Shop: on a schedule it shows how many units each product sells per day. Give a keyword, a category link or a store link for the US, or a category or store link for the UK. With price, discount, units sold, rating and shop.",
     "price": "$2.50 per 1,000 product rows; extras: sales delta $6.00 per 1,000",
     "examples": [
       {

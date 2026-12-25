@@ -85,7 +85,7 @@ Input used above:
 - Greenhouse gives no employment type or pay period, and Lever and Ashby give no update date here.
 - Only-new state is kept per board and filter set, up to 50,000 job IDs each, in the ats-jobs-seen key-value store of your account. Do not run two such runs at the same time.
 - Requests are limited to 60 per minute, so 2,000 boards take at least 33 minutes. Raise the run timeout for large lists.
-- A run that ends because a request kept failing is marked Failed; rows saved before stay.
+- When a request keeps failing, RUN_SUMMARY names it and the rows saved before stay. The run ends as Failed only when nothing was saved.
 
 ## Use cases
 

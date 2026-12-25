@@ -1,7 +1,7 @@
 {
   "name": "apify-scrapers",
   "description": "Ads, e-commerce, SEO, app store, jobs, tenders and transcript scrapers on Apify as MCP tools, plus a skill that picks the right one.",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "author": {
     "name": "lavidarossi.bv",
     "url": "https://apify.com/lavidarossi.bv"

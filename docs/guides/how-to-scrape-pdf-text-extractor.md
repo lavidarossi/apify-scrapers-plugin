@@ -85,7 +85,7 @@ Input used above:
 - Each file gets 60 seconds to download and 120 seconds to read.
 - A PDF whose content would need more memory than the run has (for example a very large or highly compressed file) is stopped and gets an error row. Give the run more memory for such files.
 - No proxy support. A site that blocks Apify's servers gives an error row.
-- A run in which no PDF gives text is marked Failed.
+- A run ends as Failed only when no PDF gave text and at least one could not be read. Links without a PDF and scans without text give a Succeeded run with the reason per row, not charged.
 
 ## Use cases
 
